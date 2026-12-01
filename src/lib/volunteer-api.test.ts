@@ -10,6 +10,7 @@ import {
   fetchVolunteer,
   logoutVolunteer,
   type Volunteer,
+  fetchHourHistory,
 } from "./volunteer-api";
 
 const originalFetch = global.fetch;
@@ -151,5 +152,82 @@ describe("logoutVolunteer", () => {
       .mockRejectedValue(new Error("offline")) as unknown as typeof fetch;
 
     expect(await logoutVolunteer()).toBe(false);
+  });
+});
+
+describe("fetchHourHistory", () => {
+  it("returns the hour history for a valid volunteer and month", async () => {
+    mockFetch(200, async () => ({
+      hourLogs: [
+        {
+          ok: true,
+          id: "log1",
+          date: "2023-10-01",
+          minutes: 60,
+          position: { id: "pos1", name: "Position 1" },
+          notes: null,
+        },
+      ],
+      totalMinutes: 60,
+      monthMinutes: 60,
+    }));
+
+    expect(await fetchHourHistory("v1", "2023-10")).toEqual({
+      ok: true,
+      hourLogs: [
+        {
+          ok: true,
+          id: "log1",
+          date: "2023-10-01",
+          minutes: 60,
+          position: { id: "pos1", name: "Position 1" },
+          notes: null,
+        },
+      ],
+      totalMinutes: 60,
+      monthMinutes: 60,
+    });
+  });
+
+  it("returns a failure when the API returns an error", async () => {
+    mockFetch(500, async () => ({ error: "Internal server error" }));
+
+    expect(await fetchHourHistory("v1", "2023-10")).toEqual({
+      ok: false,
+      message: "Internal server error",
+      notFound: false,
+    });
+  });
+
+  it("returns a failure when the API returns a 400", async () => {
+    mockFetch(400, async () => ({ error: "Invalid month" }));
+
+    expect(await fetchHourHistory("v1", "2023-10")).toEqual({
+      ok: false,
+      message: "Invalid month",
+      notFound: false,
+    });
+  });
+
+  it("returns a failure when the API returns a 404", async () => {
+    mockFetch(404, async () => ({ error: "Not found" }));
+
+    expect(await fetchHourHistory("v1", "2023-10")).toEqual({
+      ok: false,
+      message: "Not found",
+      notFound: true,
+    });
+  });
+
+  it("returns a failure without throwing when fetch fails", async () => {
+    global.fetch = jest
+      .fn()
+      .mockRejectedValue(new Error("offline")) as unknown as typeof fetch;
+
+    expect(await fetchHourHistory("v1", "2023-10")).toEqual({
+      ok: false,
+      message: "Unable to load hour history.",
+      notFound: false,
+    });
   });
 });

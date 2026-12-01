@@ -3,7 +3,7 @@
  *
  * Fetches volunteer profiles and logs volunteers out without throwing
  *
- * Author: William
+ * Author: William, Jeremiah, Abby
  * Date created: 15 November 2026
  */
 
@@ -73,5 +73,69 @@ export async function logoutVolunteer(): Promise<boolean> {
     return response.ok;
   } catch {
     return false;
+  }
+}
+
+// TODO: HourLog type (one entry from the endpoint)
+export type HourLog =
+  | {
+      ok: true;
+      id: string;
+      date: string;
+      minutes: number;
+      position: { id: string; name: string };
+      notes: string | null;
+    }
+  | { ok: false; message: string; notFound?: boolean };
+
+export type HourHistoryResult =
+  | {
+      ok: true;
+      hourLogs: HourLog[];
+      totalMinutes: number;
+      monthMinutes: number;
+    }
+  | { ok: false; message: string; notFound?: boolean };
+
+/**
+ * GET a volunteer's hour history using their encoded id
+ * returns the hour history on success or a message on failure, including fetch and
+ * json parsing failures. notFound only triggered by 404
+ */
+export async function fetchHourHistory(
+  id: string,
+  month: string,
+): Promise<HourHistoryResult> {
+  let notFound = false;
+
+  try {
+    const response = await fetch(
+      `/api/volunteers/${encodeURIComponent(id)}/hour-history?month=${encodeURIComponent(month)}`,
+      {
+        method: "GET",
+      },
+    );
+    notFound = response.status === 404;
+    const data = await response.json();
+
+    if (response.ok) {
+      return {
+        ok: true,
+        hourLogs: data.hourLogs,
+        totalMinutes: data.totalMinutes,
+        monthMinutes: data.monthMinutes,
+      };
+    }
+
+    return {
+      ok: false,
+      message:
+        typeof data?.error === "string"
+          ? data.error
+          : "Unable to load hour history.",
+      notFound,
+    };
+  } catch {
+    return { ok: false, message: "Unable to load hour history.", notFound: false};
   }
 }

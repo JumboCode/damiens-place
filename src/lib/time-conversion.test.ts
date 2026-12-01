@@ -9,6 +9,7 @@
 
 import { describe, expect, it } from "@jest/globals";
 import {
+  formatDuration,
   formatMonth,
   formatPantry,
   pantryDateTimeToUtc,
@@ -131,5 +132,17 @@ describe("formatMonth", () => {
   it("formats the month like the Figma's selector", () => {
     expect(formatMonth("2026-09")).toBe("Sep 2026");
     expect(formatMonth("2026-12")).toBe("Dec 2026");
+  });
+});
+
+describe("formatDuration", () => {
+  it("formats minutes as hours and minutes", () => {
+    expect(formatDuration(270)).toBe("4h 30min");
+    expect(formatDuration(60)).toBe("1h");
+    expect(formatDuration(30)).toBe("30min");
+  });
+
+  it("formats zero minutes", () => {
+    expect(formatDuration(0)).toBe("0min");
   });
 });
