@@ -91,7 +91,7 @@ export default function VolunteerDashboardShell({
     value?.trim() || "—";
 
   return (
-    <div className="mx-auto w-full max-w-8xl px-6 pt-6 sm:px-8">
+    <div className="mx-auto w-full max-w-8xl px-6 pt-6 mb-10 sm:px-8">
       <ProfileCard name={name} photoUrl={volunteer.photoUrl}>
         <ProfileInfoCard
           items={[

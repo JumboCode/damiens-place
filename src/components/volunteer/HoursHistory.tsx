@@ -38,7 +38,6 @@ export default function HoursHistory({ volunteerId }: { volunteerId: string }) {
   const [, setTotalMinutes] = useState(0);
   const [monthMinutes, setMonthMinutes] = useState(0);
 
-  // TODO: load the month's history with fetchHourHistory, again whenever the month changes
   useEffect(() => {
     async function loadHistory() {
       setLoading(true);

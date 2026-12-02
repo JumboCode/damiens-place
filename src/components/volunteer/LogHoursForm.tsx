@@ -93,92 +93,96 @@ export default function LogHoursForm({ volunteerId }: { volunteerId: string }) {
   }
 
   const router = useRouter();
-  const hoursPath = `/volunteer/${encodeURIComponent(volunteerId)}/hours`;
+  const profilePath = `/volunteer/${encodeURIComponent(volunteerId)}`;
+  const hoursPath = `${profilePath}/hours`;
 
   return (
-    <>
+    <div className="flex flex-col gap-6 px-12 py-4">
       <Link
-        href={hoursPath}
-        className="group flex items-center gap-3 px-8 py-4 text-black transition-colors duration-200 hover:text-gray-600"
+        href={profilePath}
+        className="flex w-fit items-center gap-3 transition-colors duration-200 hover:text-muted-foreground"
       >
         <ArrowLeft size={24} />
-        <h3>Monthly Volunteer Hours</h3>
+        <h3>Volunteer Profile</h3>
       </Link>
 
-      <h1 className="self-stretch text-center font-['Inclusive_Sans'] text-[36px] font-bold leading-normal text-black">
-        Record Volunteer Hours Form
-      </h1>
-      <div className="inline-grid grid-flow-row grid-cols-3 grid-rows-[repeat(2,fit-content(100%))] gap-y-6 gap-x-[88px] self-stretch">
-        <FormField
-          label="Date of Volunteering"
-          name="date"
-          type="date"
-          value={fields.date}
-          onChange={(date) => setFields((prev) => ({ ...prev, date }))}
-          error={fieldErrors.date}
-          required
-        />
-        <FormField
-          label="Start Time"
-          name="startTime"
-          type="time"
-          value={fields.startTime}
-          onChange={(startTime) => setFields({ ...fields, startTime })}
-          error={fieldErrors.startTime}
-          required
-        />
-        <FormField
-          label="End Time"
-          name="endTime"
-          type="time"
-          value={fields.endTime}
-          onChange={(endTime) => setFields({ ...fields, endTime })}
-          error={fieldErrors.endTime}
-          required
-        />
+      <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-8">
+        <h1 className="text-center text-3xl">Record Volunteer Hours Form</h1>
 
-        <div id="roleDropdown">
-          <p className="font-medium">
-            Role <span className="text-error-msg">*</span>
-          </p>
-          <CommonDropdown
-            options={positions.map((position) => ({
-              value: position.id,
-              label: position.name,
-            }))}
-            selectedValues={fields.positionId ? [fields.positionId] : []}
-            onChange={(newIds) =>
-              setFields((prev) => ({
-                ...prev,
-                positionId: newIds[newIds.length - 1] ?? "",
-              }))
-            }
-            error={fieldErrors.positionId}
+        <div className="grid grid-cols-1 gap-x-12 gap-y-6 md:grid-cols-3">
+          <FormField
+            label="Date of Volunteering"
+            name="date"
+            type="date"
+            value={fields.date}
+            onChange={(date) => setFields((prev) => ({ ...prev, date }))}
+            error={fieldErrors.date}
+            required
           />
-        </div>
-      </div>
+          <FormField
+            label="Start Time"
+            name="startTime"
+            type="time"
+            value={fields.startTime}
+            onChange={(startTime) =>
+              setFields((prev) => ({ ...prev, startTime }))
+            }
+            error={fieldErrors.startTime}
+            required
+          />
+          <FormField
+            label="End Time"
+            name="endTime"
+            type="time"
+            value={fields.endTime}
+            onChange={(endTime) => setFields((prev) => ({ ...prev, endTime }))}
+            error={fieldErrors.endTime}
+            required
+          />
 
-      <div id="notesSection">
+          <div className="flex flex-col gap-1">
+            <p>
+              Role <span className="text-error-msg">*</span>
+            </p>
+            <CommonDropdown
+              options={positions.map((position) => ({
+                value: position.id,
+                label: position.name,
+              }))}
+              selectedValues={fields.positionId ? [fields.positionId] : []}
+              onChange={(newIds) =>
+                setFields((prev) => ({
+                  ...prev,
+                  positionId: newIds[newIds.length - 1] ?? "",
+                }))
+              }
+              error={fieldErrors.positionId}
+            />
+          </div>
+        </div>
+
         <FormTextArea
           label="Anything You Want Us to Know"
           name="notes"
+          rows={8}
           value={fields.notes}
-          onChange={(notes) => setFields({ ...fields, notes })}
+          onChange={(notes) => setFields((prev) => ({ ...prev, notes }))}
         />
-      </div>
-      {serverError && (
-        <p role="alert" className="text-error-msg">
-          {serverError}
-        </p>
-      )}
-      <div className="flex items-center justify-center gap-[10px] self-stretch rounded-full bg-[#953756] px-[33px] py-[15px]">
+
+        {serverError && (
+          <p role="alert" className="text-error-msg">
+            {serverError}
+          </p>
+        )}
+
         <CommonButton
+          type="submit"
           title="Submit"
-          onClick={() => handleSubmit()}
           disabled={submitting}
-          size="lg"
+          size="md"
+          fullWidth
         />
-      </div>
+      </form>
 
       {submitted && (
         <ConfirmModal
@@ -194,6 +198,6 @@ export default function LogHoursForm({ volunteerId }: { volunteerId: string }) {
           onConfirm={() => router.push(hoursPath)}
         />
       )}
-    </>
+    </div>
   );
 }
