@@ -3,7 +3,7 @@
  *
  * TODO: description
  *
- * Author: Carter Watabe & 
+ * Author: Carter Watabe &
  * Date Created: Nov/27/2026
  */
 
@@ -16,7 +16,6 @@ export async function PATCH(request: Request, { params }: RouteContext) {
   const denied = await requireAdmin();
   if (denied) return denied;
 
-  
   // TODO: read and validate the body, like POST
   // TODO: update the resource (404 if it doesn't exist), and return 200 with { resource }
 }
