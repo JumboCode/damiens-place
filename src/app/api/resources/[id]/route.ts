@@ -1,7 +1,7 @@
 /**
  * route.ts
  *
- * Defines the PATCH and DELETE api endpoints for the pantry's resources
+ * Defines the GET, PATCH, and DELETE api endpoints for the pantry's resources
  * (handbook, forms, checklists).
  *
  * Authors: Adrien Tabor & Cartier
@@ -15,6 +15,29 @@ import { validateResourceFields } from "@/lib/resource";
 import { PROTECTED_RESOURCE_IDS } from "@/lib/resource";
 
 type RouteContext = { params: Promise<{ id: string }> };
+
+/**
+ * GET()
+ *
+ * Returns the resource at a given id.
+ *
+ * Auth: public
+ * Params: an id to find which resource to GET
+ * Returns: 200 { resource }, with id, title, and fileUrl
+ * Errors:
+ *  404 - resource does not exist
+ */
+export async function GET(_request: Request, { params }: RouteContext) {
+  const { id } = await params;
+  const resource = await prisma.resource.findUnique({ where: { id } });
+  if (!resource) {
+    return NextResponse.json(
+      { error: "Desired resource does not exist" },
+      { status: 404 },
+    );
+  }
+  return NextResponse.json({ resource }, { status: 200 });
+}
 
 /**
  * PATCH()
@@ -82,7 +105,7 @@ export async function DELETE(_request: Request, { params }: RouteContext) {
 
   //409 if the id is in PROTECTED_RESOURCE_IDS
   const { id } = await params;
-  if (id in PROTECTED_RESOURCE_IDS) {
+  if (PROTECTED_RESOURCE_IDS.includes(id)) {
     return NextResponse.json(
       { error: "id can not be in PROTECTED_RESOURCE_IDS" },
       { status: 409 },

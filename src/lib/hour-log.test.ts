@@ -44,7 +44,6 @@ function expectError(body: unknown, field: string) {
   expect((result as { error: string }).error).toContain(field);
 }
 
-// TODO: BE-hour-log changes this to `describe` once validateHourLogFields is written
 describe("validateHourLogFields", () => {
   beforeAll(() => {
     jest.useFakeTimers();
