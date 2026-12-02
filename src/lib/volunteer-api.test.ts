@@ -9,6 +9,7 @@
 import {
   fetchVolunteer,
   logoutVolunteer,
+  logHours,
   type Volunteer,
 } from "./volunteer-api";
 
@@ -151,5 +152,52 @@ describe("logoutVolunteer", () => {
       .mockRejectedValue(new Error("offline")) as unknown as typeof fetch;
 
     expect(await logoutVolunteer()).toBe(false);
+  });
+});
+
+describe("logHours", () => {
+  const input: LogHoursInput = {
+    date: "2026-11-20",
+    startTime: "09:00",
+    endTime: "12:30",
+    positionId: "p1",
+    notes: "",
+  };
+
+  it("returns ok for 201 and posts the entry with empty notes as null", async () => {
+    mockFetch(201, async () => ({ hourLog: { id: "h1" } }));
+    expect(await logHours("v1", input)).toEqual({ ok: true });
+    expect(global.fetch).toHaveBeenCalledWith(
+      "/api/volunteers/v1/hour-logs",
+      expect.objectContaining({
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...input, notes: null }),
+      }),
+    );
+  });
+
+  it("returns a message for a 400 error", async () => {
+    mockFetch(400, async () => ({ error: "Request body must be valid JSON" }));
+    expect(await logHours("v1", input)).toEqual({
+      ok: false,
+      message: "Request body must be valid JSON",
+    });
+  });
+
+  it("returns a message for a 500 error", async () => {
+    mockFetch(500, async () => ({ error: "Could not log hours." }));
+    expect(await logHours("v1", input)).toEqual({
+      ok: false,
+      message: "Could not log hours.",
+    });
+  });
+
+  it("returns a message for a failed fetch", async () => {
+    global.fetch = jest.fn().mockRejectedValue(new Error("500 msg"));
+    expect(await logHours("v1", input)).toEqual({
+      ok: false,
+      message: "Could not log hours.",
+    });
   });
 });

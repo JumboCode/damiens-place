@@ -6,6 +6,7 @@
  * Author: Luisa and Jeremiah
  * Date Created: 10/15/2026
  */
+"use client";
 import "@/app/globals.css";
 import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";

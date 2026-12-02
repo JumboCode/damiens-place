@@ -6,7 +6,6 @@
  * Author: William
  * Date created: 15 November 2026
  */
-
 export type Volunteer = {
   id: string;
   status: "ACTIVE" | "INACTIVE";
@@ -74,4 +73,62 @@ export async function logoutVolunteer(): Promise<boolean> {
   } catch {
     return false;
   }
+}
+
+export type LogHoursInput = {
+  date: string;
+  startTime: string;
+  endTime: string;
+  positionId: string;
+  notes: string;
+};
+
+export type LogHoursResult = { ok: true } | { ok: false; message: string };
+
+/**
+ * logHours
+ *
+ * helps log hours from the form by POSTing the data
+ *
+ * @param id: volunteer id
+ * @param input: the details of the hour log, including date, start and end times, position, and optional notes
+ *
+ * @returns ok:true *if* the POST is successful
+ * @returns ok:false *if* the POST is unsuccessful, along with an error message
+ *
+ * Addition by Rim and Nirvaan 12/2/2026
+ */
+export async function logHours(
+  id: string,
+  input: LogHoursInput,
+): Promise<LogHoursResult> {
+  try {
+    const response = await fetch(
+      `/api/volunteers/${encodeURIComponent(id)}/hour-logs`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          date: input.date,
+          startTime: input.startTime,
+          endTime: input.endTime,
+          positionId: input.positionId,
+          notes: input.notes.trim() === "" ? null : input.notes,
+        }),
+      },
+    );
+
+    if (response.status === 201) {
+      return { ok: true };
+    }
+    if (response.status === 400) {
+      const body = await response.json();
+      return { ok: false, message: body.error };
+    }
+  } catch {
+    return { ok: false, message: "Could not log hours." };
+  }
+
+  // return error for 500 or failed fetch
+  return { ok: false, message: "Could not log hours." };
 }
