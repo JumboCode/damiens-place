@@ -636,4 +636,27 @@ describe("validateVolunteerFields", () => {
       },
     });
   });
+  it("allows admins to change volunteer status to ACTIVE or INACTIVE", () => {
+    expect(validateVolunteerFields({ status: "ACTIVE" }, true)).toEqual({
+      data: { status: "ACTIVE" },
+    });
+
+    expect(validateVolunteerFields({ status: "INACTIVE" }, true)).toEqual({
+      data: { status: "INACTIVE" },
+    });
+  });
+  it("rejects an invalid status even when admin changes are allowed", () => {
+    const result = validateVolunteerFields({ status: "GONE" }, true);
+
+    expect(result).toEqual({
+      error: expect.stringContaining("status"),
+    });
+  });
+  it("rejects status changes when allowStatus is not provided", () => {
+    const result = validateVolunteerFields({ status: "INACTIVE" });
+
+    expect(result).toEqual({
+      error: expect.stringContaining("status"),
+    });
+  });
 });

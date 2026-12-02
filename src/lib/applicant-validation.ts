@@ -286,7 +286,7 @@ export function findMissingFields(
  * Errors:
  * errors if rules are broken regarding input morphology
  */
-export function validateVolunteerFields(body: unknown) {
+export function validateVolunteerFields(body: unknown, allowStatus = false) {
   if (
     typeof body !== "object" ||
     body === null ||
@@ -302,7 +302,10 @@ export function validateVolunteerFields(body: unknown) {
   }
 
   for (const field of Object.keys(input)) {
-    if (!VOLUNTEER_EDITABLE_FIELDS.includes(field)) {
+    if (
+      !VOLUNTEER_EDITABLE_FIELDS.includes(field) &&
+      !(allowStatus && field === "status")
+    ) {
       return { error: `${field} is not an allowed field` };
     }
   }
@@ -348,6 +351,11 @@ export function validateVolunteerFields(body: unknown) {
         return { error: "emergencyContactPhone must have at least 10 digits" };
       }
       data[field] = normalized;
+    } else if (field === "status") {
+      if (value !== "ACTIVE" && value !== "INACTIVE") {
+        return { error: "status must be ACTIVE or INACTIVE" };
+      }
+      data[field] = value;
     } else if (field === "photoConsent") {
       if (typeof value !== "boolean") {
         return { error: `${field} must be a boolean` };

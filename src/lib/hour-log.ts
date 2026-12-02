@@ -7,7 +7,12 @@
  */
 
 import { Prisma } from "@/generated/prisma/client";
-import { formatPantry, pantryDateTimeToUtc } from "./time-conversion";
+import { prisma } from "@/lib/prisma";
+import {
+  formatPantry,
+  pantryDateTimeToUtc,
+  pantryMonthRange,
+} from "./time-conversion";
 
 type HourLogResult =
   | {
@@ -175,5 +180,73 @@ export function validateHourLogFields(body: unknown): HourLogResult {
       minutes: Math.floor((endsAt.getTime() - startsAt.getTime()) / 60_000),
       notes: typeof notes === "string" ? notes.trim() || null : null,
     },
+  };
+}
+
+/**
+ * getHourHistory
+ *
+ * Retrieves a volunteer's hour logs and calculates all-time
+ * and optional monthly totals.
+ *
+ * @param volunteerId - The ID of the volunteer.
+ * @param month - An optional month in YYYY-MM format, or null.
+ * @returns Hour logs and totals, or an error for an invalid month.
+ */
+export async function getHourHistory(
+  volunteerId: string,
+  month: string | null,
+) {
+  // Convert the requested month into a date range.
+  let range = null;
+
+  if (month !== null) {
+    range = pantryMonthRange(month);
+  }
+
+  // Reject months that aren't in YYYY-MM format.
+  if (month !== null && !range) {
+    return { error: "Invalid month." };
+  }
+
+  // Filter by volunteer ID and, if provided, by month.
+  const where: Prisma.HourLogWhereInput = {
+    volunteerId: volunteerId,
+    ...(range && {
+      startsAt: {
+        gte: range.start,
+        lt: range.end,
+      },
+    }),
+  };
+
+  // Retrieve the volunteer's hour logs, newest first.
+  const hourLogs = await prisma.hourLog.findMany({
+    where,
+    select: HOUR_LOG_SELECT,
+    orderBy: { startsAt: "desc" },
+  });
+  // Calculate the volunteer's total minutes across all months.
+  const allTime = await prisma.hourLog.aggregate({
+    where: { volunteerId },
+    _sum: { minutes: true },
+  });
+
+  const totalMinutes = allTime._sum.minutes ?? 0;
+
+  // Calculate minutes for the selected month, if one was provided.
+  const monthTotal = range
+    ? await prisma.hourLog.aggregate({
+        where,
+        _sum: { minutes: true },
+      })
+    : null;
+
+  const monthMinutes = monthTotal ? (monthTotal._sum.minutes ?? 0) : null;
+
+  return {
+    hourLogs,
+    totalMinutes,
+    monthMinutes,
   };
 }
