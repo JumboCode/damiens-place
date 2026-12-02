@@ -3,15 +3,21 @@
  *
  * Displays the volunteer hours section of the dashboard.
  *
- * Author: Elijah
+ * Author: Elijah, Abby, Jeremiah
  * Date Created: 11/17/2026
  */
+import HoursHistory from "@/components/volunteer/HoursHistory";
 
-export default function VolunteerHoursPage() {
+export default async function VolunteerHoursPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+
   return (
     <>
-      {/* TODO(natalie): plug in the hours history (FE-volunteer-dashboard) */}
-      <div id="volunteer-hours-history-slot" />
+      <HoursHistory volunteerId={id} />
 
       {/* TODO(natalie): plug in the Log Hours button (FE-volunteer-dashboard) */}
       <div id="volunteer-log-hours-slot" />

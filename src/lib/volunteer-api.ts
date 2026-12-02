@@ -77,16 +77,15 @@ export async function logoutVolunteer(): Promise<boolean> {
 }
 
 // TODO: HourLog type (one entry from the endpoint)
-export type HourLog =
-  | {
-      ok: true;
-      id: string;
-      date: string;
-      minutes: number;
-      position: { id: string; name: string };
-      notes: string | null;
-    }
-  | { ok: false; message: string; notFound?: boolean };
+export type HourLog = {
+  id: string;
+  positionId: string;
+  position: { name: string };
+  startsAt: string;
+  endsAt: string;
+  minutes: number;
+  notes: string | null;
+};
 
 export type HourHistoryResult =
   | {
@@ -136,6 +135,10 @@ export async function fetchHourHistory(
       notFound,
     };
   } catch {
-    return { ok: false, message: "Unable to load hour history.", notFound: false};
+    return {
+      ok: false,
+      message: "Unable to load hour history.",
+      notFound: false,
+    };
   }
 }
