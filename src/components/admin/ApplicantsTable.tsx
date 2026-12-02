@@ -10,18 +10,13 @@
 "use client";
 
 import Image from "next/image";
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ApplicantSummary, fetchApplicants } from "@/lib/admin-api";
-import {
-  pantryMonthKey,
-  shiftMonth,
-  formatMonth,
-  formatPantry,
-} from "@/lib/time-conversion";
+import { pantryMonthKey, formatPantry } from "@/lib/time-conversion";
 
 import CommonChip from "@/components/common/CommonChip";
+import MonthSelector from "@/components/MonthSelector";
 import Vector from "@/assets/icons/Vector.svg";
 
 // Background and text colors for the status chip
@@ -73,9 +68,6 @@ export default function ApplicantsTable() {
   // "YYYY-MM", starting on the current month
   const [month, setMonth] = useState(() => pantryMonthKey(new Date()));
 
-  // The current month, and whether the selected month is the current month
-  const atCurrentMonth = month >= pantryMonthKey(new Date());
-
   useEffect(() => {
     let cancelled = false;
     fetchApplicants()
@@ -107,33 +99,7 @@ export default function ApplicantsTable() {
       title and month selector to be on same line FOR PHONES, flex wrap stacks them */}
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <h1>Onboarding Event Tracker</h1>
-        <div className="flex items-center gap-3">
-          <button
-            type="button"
-            aria-label="Previous month"
-            className="rounded border border-dashboard-frame px-2 py-1 text-xs flex items-center 
-            focus-visible:outline-none focus-visible:ring-2 
-            focus-visible:ring-primary hover:enabled:bg-gray-50"
-            onClick={() => setMonth((m) => shiftMonth(m, -1))}
-          >
-            <ChevronLeft size={16} strokeWidth={2} aria-hidden="true" />
-          </button>
-          <span className="mx-1 whitespace-nowrap text-lg font-medium">
-            {formatMonth(month)}
-          </span>
-          <button
-            type="button"
-            aria-label="Next month"
-            disabled={atCurrentMonth}
-            className="rounded border border-dashboard-frame px-2 py-1 text-xs flex items-center 
-            focus-visible:outline-none focus-visible:ring-2 
-            focus-visible:ring-primary hover:enabled:bg-gray-100 disabled:cursor-not-allowed
-            disabled:opacity-50"
-            onClick={() => setMonth((m) => shiftMonth(m, 1))}
-          >
-            <ChevronRight size={16} strokeWidth={2} aria-hidden="true" />
-          </button>
-        </div>
+        <MonthSelector month={month} onMonthChange={setMonth} />
       </div>
 
       {error ? (

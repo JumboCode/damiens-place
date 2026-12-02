@@ -5,7 +5,7 @@
  * stores everything in UTC, but the pantry thinks in local time, so every date,
  * time, and month in the app goes through here
  *
- * Author: Natalie Phua
+ * Author: Natalie Phua, Jeremiah, Abby
  * Date Created: 11/5/2026
  */
 
@@ -173,3 +173,27 @@ export function formatMonth(month: string): string {
   });
 }
 
+<<<<<<< HEAD
+=======
+/**
+ * formatDuration
+ *
+ * Translate integer minutes to a string representing hours + minutes, e.g. 270 -> "4h 30min"
+ *
+ * @param minutes - the number of minutes to format
+ */
+export function formatDuration(minutes: number): string {
+  // TODO: translate integer minutes to a string representing hours + minutes, e.g. 270 -> "4h 30min"
+  // Note that anything under an hour will not show 0h - it will simply show minutes
+  const hours = Math.floor(minutes / 60);
+  const remainingMinutes = minutes % 60;
+
+  if (hours > 0 && remainingMinutes > 0) {
+    return `${hours}h ${remainingMinutes}min`;
+  } else if (hours > 0) {
+    return `${hours}h`;
+  } else {
+    return `${remainingMinutes}min`;
+  }
+}
+>>>>>>> 3d419d2433c2e00ded2b2b376d57e5d382492412
