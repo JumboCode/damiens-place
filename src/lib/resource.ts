@@ -20,10 +20,6 @@ export const PROTECTED_RESOURCE_IDS = ["handbook"];
  * @returns a new body with trimmed values or an error
  */
 export function validateResourceFields(body: unknown, requireAll: boolean) {
-  // TODO: the body must be a plain object. Every key must be title or fileUrl.
-  // TODO: each field sent is a non-empty string once trimmed.
-  // TODO: requireAll (POST) needs both fields. Otherwise (PATCH) at least one.
-  // TODO: return { data } with the trimmed values, or { error } naming the bad field. Never throws.
   if (typeof body !== "object" || body === null) {
     return { error: "Body must be a plain object" };
   }
