@@ -10,6 +10,7 @@ import {
   fetchVolunteer,
   logoutVolunteer,
   logHours,
+  type LogHoursInput,
   type Volunteer,
   fetchHourHistory,
 } from "./volunteer-api";
@@ -156,7 +157,6 @@ describe("logoutVolunteer", () => {
   });
 });
 
-<<<<<<< HEAD
 describe("logHours", () => {
   const input: LogHoursInput = {
     date: "2026-11-20",
@@ -200,7 +200,10 @@ describe("logHours", () => {
     expect(await logHours("v1", input)).toEqual({
       ok: false,
       message: "Could not log hours.",
-=======
+    });
+  });
+});
+
 describe("fetchHourHistory", () => {
   it("returns the hour history for a valid volunteer and month", async () => {
     mockFetch(200, async () => ({
@@ -274,7 +277,6 @@ describe("fetchHourHistory", () => {
       ok: false,
       message: "Unable to load hour history.",
       notFound: false,
->>>>>>> 3d419d2433c2e00ded2b2b376d57e5d382492412
     });
   });
 });

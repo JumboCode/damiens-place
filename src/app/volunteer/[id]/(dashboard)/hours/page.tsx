@@ -7,15 +7,6 @@
  * Date Created: 11/17/2026
  */
 import HoursHistory from "@/components/volunteer/HoursHistory";
-
-export default async function VolunteerHoursPage({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
-  const { id } = await params;
-
-<<<<<<< HEAD
 import Link from "next/link";
 
 export default async function VolunteerHoursPage({
@@ -24,8 +15,7 @@ export default async function VolunteerHoursPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-=======
->>>>>>> 3d419d2433c2e00ded2b2b376d57e5d382492412
+
   return (
     <>
       <HoursHistory volunteerId={id} />

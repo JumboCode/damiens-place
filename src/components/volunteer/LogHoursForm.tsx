@@ -8,14 +8,11 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import { positions } from "@prisma/seed-data/positions";
-import { LogHoursInput } from "@/lib/volunteer-api";
 import { ArrowLeft, Check } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import FormField from "@/components/application/FormField";
 import FormTextArea from "@/components/application/FormTextArea";
-import { type Volunteer } from "@/lib/volunteer-api";
 import CommonDropdown from "@/components/common/CommonDropdown";
 import CommonButton from "@/components/common/CommonButton";
 import { validateLogHours } from "@/lib/log-hours-validation";
@@ -67,11 +64,11 @@ export default function LogHoursForm({ volunteerId }: { volunteerId: string }) {
     }
 
     loadPositions();
-  }, [positions]);
+  }, []);
 
   // on submit: validate, then logHours. Show field errors under their fields and a server error in red.
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  async function handleSubmit(event?: FormEvent<HTMLFormElement>) {
+    event?.preventDefault();
     if (submitting || submitted) {
       return;
     }
@@ -101,7 +98,7 @@ export default function LogHoursForm({ volunteerId }: { volunteerId: string }) {
   return (
     <>
       <Link
-        href="/volunteer/<id>/hours"
+        href={hoursPath}
         className="group flex items-center gap-3 px-8 py-4 text-black transition-colors duration-200 hover:text-gray-600"
       >
         <ArrowLeft size={24} />
@@ -169,10 +166,15 @@ export default function LogHoursForm({ volunteerId }: { volunteerId: string }) {
           onChange={(notes) => setFields({ ...fields, notes })}
         />
       </div>
+      {serverError && (
+        <p role="alert" className="text-error-msg">
+          {serverError}
+        </p>
+      )}
       <div className="flex items-center justify-center gap-[10px] self-stretch rounded-full bg-[#953756] px-[33px] py-[15px]">
         <CommonButton
           title="Submit"
-          onClick={handleSubmit}
+          onClick={() => handleSubmit()}
           disabled={submitting}
           size="lg"
         />

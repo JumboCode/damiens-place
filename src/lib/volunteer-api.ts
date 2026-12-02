@@ -75,7 +75,6 @@ export async function logoutVolunteer(): Promise<boolean> {
   }
 }
 
-<<<<<<< HEAD
 export type LogHoursInput = {
   date: string;
   startTime: string;
@@ -132,8 +131,8 @@ export async function logHours(
 
   // return error for 500 or failed fetch
   return { ok: false, message: "Could not log hours." };
-=======
-// TODO: HourLog type (one entry from the endpoint)
+}
+
 export type HourLog = {
   id: string;
   positionId: string;
@@ -198,5 +197,4 @@ export async function fetchHourHistory(
       notFound: false,
     };
   }
->>>>>>> 3d419d2433c2e00ded2b2b376d57e5d382492412
 }

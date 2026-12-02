@@ -8,16 +8,16 @@ import { getVolunteerSessionId } from "@/lib/volunteer-session";
  * @returns The volunteer's log hours form.
  */
 export default async function VolunteerHourLog({
-    params,
+  params,
 }: {
-    params: Promise<{ id: string }>;
+  params: Promise<{ id: string }>;
 }) {
-    const sessionId = await getVolunteerSessionId();
+  const sessionId = await getVolunteerSessionId();
 
-    if (sessionId === null) {
-        redirect("/sign-in");
-    }
+  if (sessionId === null) {
+    redirect("/sign-in");
+  }
 
-    const { id } = await params;
-    return <LogHoursForm volunteerId={id} />;
+  const { id } = await params;
+  return <LogHoursForm volunteerId={id} />;
 }

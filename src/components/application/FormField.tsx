@@ -18,7 +18,7 @@ type FormFieldProps = {
   onChange: (value: string) => void;
   error?: string;
   required?: boolean;
-  type?: "text" | "email" | "tel" | "password";
+  type?: "text" | "email" | "tel" | "password" | "date" | "time";
   inputMode?: "text" | "numeric" | "tel" | "email";
   // Lets browsers fill in saved info, like "given-name" or "postal-code"
   autoComplete?: string;

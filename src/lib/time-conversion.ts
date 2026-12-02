@@ -173,8 +173,6 @@ export function formatMonth(month: string): string {
   });
 }
 
-<<<<<<< HEAD
-=======
 /**
  * formatDuration
  *
@@ -183,8 +181,6 @@ export function formatMonth(month: string): string {
  * @param minutes - the number of minutes to format
  */
 export function formatDuration(minutes: number): string {
-  // TODO: translate integer minutes to a string representing hours + minutes, e.g. 270 -> "4h 30min"
-  // Note that anything under an hour will not show 0h - it will simply show minutes
   const hours = Math.floor(minutes / 60);
   const remainingMinutes = minutes % 60;
 
@@ -196,4 +192,3 @@ export function formatDuration(minutes: number): string {
     return `${remainingMinutes}min`;
   }
 }
->>>>>>> 3d419d2433c2e00ded2b2b376d57e5d382492412
