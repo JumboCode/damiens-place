@@ -6,29 +6,12 @@
  * Date created: 7 November 2026
  */
 import { NextResponse } from "next/server";
-import { Prisma } from "@/generated/prisma/client";
 import { validateVolunteerFields } from "@/lib/applicant-validation";
 import { prisma } from "@/lib/prisma";
 import { requireVolunteer } from "@/lib/volunteer-auth";
+import { VOLUNTEER_PROFILE_SELECT } from "@/lib/volunteer-profile";
 
 type RouteContext = { params: Promise<{ id: string }> };
-
-// The profile fields shared by GET and PATCH. GET also appends calculated hour totals.
-const VOLUNTEER_PROFILE_SELECT = {
-  id: true,
-  status: true,
-  firstName: true,
-  lastName: true,
-  email: true,
-  cellPhone: true,
-  homePhone: true,
-  photoUrl: true,
-  photoConsent: true,
-  emergencyContactName: true,
-  emergencyContactPhone: true,
-  emergencyContactRelationship: true,
-  positions: { select: { id: true, name: true } },
-} satisfies Prisma.VolunteerSelect;
 
 /**
  * GETs volunteer if the session is a volunteer and the volunteer to GET is unique
