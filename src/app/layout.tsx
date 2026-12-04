@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inclusive_Sans } from "next/font/google";
 import "./globals.css";
+import NavBar from "@/components/common/NavBar";
 
 const inclusiveSans = Inclusive_Sans({
   subsets: ["latin"],
@@ -16,7 +17,14 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={inclusiveSans.variable}>
-      <body>{children}</body>
+
+      <body>
+
+        <NavBar />
+
+        {children}
+
+      </body>
     </html>
   );
 }

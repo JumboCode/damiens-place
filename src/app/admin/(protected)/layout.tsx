@@ -5,12 +5,13 @@
  *
  * created on 15 October 2026
  *
- * by William Balz and Nirvaan Govind
+ * by William Balz, Nirvaan Govind, Jeremiah, Abby
  */
 
 import { requireAdminPage } from "@/lib/admin-auth";
 import { ClerkProvider, SignOutButton } from "@clerk/nextjs";
 import Image from "next/image";
+import Link from "next/link";
 
 import logo1 from "@/assets/images/logo1.png";
 
@@ -26,13 +27,16 @@ export default async function AdminLayout({
       <div>
         <div className="inline-flex h-full w-full items-center justify-between bg-primary px-4 py-3">
           <div className="flex items-center justify-start gap-2">
-            <Image
-              src={logo1}
-              alt="Damien's Food Pantry logo"
-              className="h-10 object-contain"
-            />
-            <h3 className="text-white">Damien’s Food Pantry</h3>
+            <Link href="/">
+              <Image
+                src={logo1}
+                alt="Damien's Food Pantry logo"
+                className="h-10 object-contain"
+              />
+              <h3 className="text-white">Damien’s Food Pantry</h3>
+            </Link>
           </div>
+
 
           <SignOutButton redirectUrl="/admin/sign-in">
             <button
