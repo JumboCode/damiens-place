@@ -10,44 +10,40 @@
 
 "use client";
 
-
 import Image from "next/image";
-import logo from "@/assets/images/logo.png";
+import logo1 from "@/assets/images/logo1.png";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { LogOut } from "lucide-react";
 
-
-
 export default function NavBar() {
-
   const pathname = usePathname();
-  if (pathname === "/volunteer/*" || pathname === "/admin/*") return null;
-
-  // logo + "Damien's Food Pantry" wrapped in a Link to "/" (copy the admin layout bar's classes)
-  // "visit our website" + LogOut icon from lucide-react, opens https://damiensfoodpantry.org/ in a new tab (rel="noopener noreferrer")
+  if (pathname.startsWith("/volunteer/") || pathname.startsWith("/admin/")) return null;
 
   return (
-    <nav className="mb-12 mt-5 flex justify-end px-6 pt-2 md:px-12">
-      <div className="flex items-center justify-start gap-2">
-        <Link href="/" className="flex items-center gap-2">
-          <Image
-            src={logo}
-            alt="Damien's Food Pantry logo"
-            className="h-10 object-contain"
-          />
-        </Link>
-        <h3 className="text-white">Damien’s Food Pantry</h3>
-      </div>
+    <nav className="mb-6 w-full items-center justify-between flex px-4 py-3 bg-primary md:mb-10">
+      <Link href="/" className="flex items-center gap-3">
+        <Image
+          src={logo1}
+          alt="Damien's Food Pantry logo"
+          className="h-8 w-8 object-contain"
+        />
+        <span className="text-base font-semibold text-white">
+          Damien’s Food Pantry
+        </span>
+      </Link>
 
       <a
         href="https://damiensfoodpantry.org/"
         target="_blank"
         rel="noopener noreferrer"
-        className="flex items-center gap-2"
-      />
-      <h3 className="text-white">visit our website</h3>
-      <LogOut className="" />
-    </nav >
+        className="flex items-center gap-2 text-white hover:opacity-80"
+      >
+        <span className="text-white text-sm font-medium">
+          visit our website
+        </span>
+        <LogOut className="h-4 w-4" aria-hidden="true" />
+      </a>
+    </nav>
   );
 }
