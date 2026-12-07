@@ -24,15 +24,15 @@ export default function HomeHero() {
         <section className="relative overflow-hidden">
             <div
                 aria-hidden="true"
-                className="pointer-events-none absolute left-20 top-24 h-[650px] w-[650px] rounded-full bg-[#FCF1F3]"
+                className="pointer-events-none absolute left-1/2 top-12 h-[300px] w-[300px] -translate-x-1/2 rounded-full bg-[#FCF1F3] lg:left-10 lg:top-24 lg:h-[650px] lg:w-[650px] lg:translate-x-0"
             />
 
             <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -right-20 -top-20 h-[600px] w-[600px] rounded-full bg-[#F8E6E9]"
+                className="pointer-events-none absolute left-1/2 top-[420px] h-[350px] w-[350px] -translate-x-1/2 rounded-full bg-[#F8E6E9] lg:left-auto lg:-right-20 lg:-top-20 lg:h-[600px] lg:w-[600px] lg:translate-x-0"
             />
 
-            <div className="relative z-10 grid grid-cols-2 items-start gap-8">
+            <div className="relative z-10 grid grid-cols-1 items-start gap-8 lg:grid-cols-2">
                 <svg
                     width="683"
                     height="902"
@@ -40,7 +40,7 @@ export default function HomeHero() {
                     fill="none"
                     xmlns="http://www.w3.org/2000/svg"
                     xmlnsXlink="http://www.w3.org/1999/xlink"
-                    className="h-auto w-full max-w-[900px] max-h-[100vh]"
+                    className="mx-auto h-auto w-full max-w-[280px] -translate-x-6 lg:mx-0 lg:max-w-[900px] lg:max-h-[100vh] lg:justify-self-start lg:-translate-x-12"
                     aria-hidden="true"
                 >
                     <path
@@ -238,6 +238,13 @@ export default function HomeHero() {
                         strokeLinejoin="round"
                         stroke="#25292B"
                     />
+                    <rect
+                        x="0.9"
+                        y="818.683"
+                        width="84.4949"
+                        height="81.506"
+                        fill="#C75173"
+                    />
                     <path
                         d="M0.899983 818.683L88.9155 760.723L155.807 845.852C155.807 845.852 111.82 878.969 83.6346 900.189"
                         fill="#C75173"
@@ -264,8 +271,8 @@ export default function HomeHero() {
                     </defs>
                 </svg>
 
-                <div className="flex flex-col items-end pr-12 pt-24 text-right">
-                    <h1 className="font-['Noto_Serif_SC'] text-[96px] font-bold not-italic leading-[1.3] text-[#1C1E1F]">
+                <div className="flex flex-col items-center px-6 pb-10 text-center lg:items-end lg:px-0 lg:pb-0 lg:pr-12 lg:pt-24 lg:text-right">
+                    <h1 className="font-['Noto_Serif_SC'] text-[40px] font-bold not-italic leading-[1.3] text-[#1C1E1F] md:text-[64px] lg:text-[96px]">
                         Hunger ends,
                         <br />
                         when hands
@@ -273,31 +280,31 @@ export default function HomeHero() {
                         are lent
                     </h1>
 
-                    <p className="mt-8 font-['Inclusive_Sans'] text-[24px] font-normal not-italic leading-[1.3] text-[#1C1E1F]">
-                        Join Damien&rsquo;s Food Pantry, help end hunger in 
-                        <br />
-                        the South Coast region of Massachusetts
+                    <p className="mt-6 font-['Inclusive_Sans'] text-[18px] font-normal not-italic leading-[1.3] text-[#1C1E1F] lg:mt-8 lg:text-[24px]">
+                        Join Damien&rsquo;s Food Pantry, help end hunger in
+                        <br className="hidden lg:block" />
+                        {" "}the South Coast region of Massachusetts
                     </p>
 
-                    <div className="mt-16 flex flex-col items-end gap-6">
+                    <div className="mt-8 flex flex-col items-center gap-6 lg:mt-16 lg:items-end">
                         <Link
-                            href="/apply"
-                            className="rounded-full bg-[#1C1E1F] px-8 py-3 text-xl font-medium text-white"
+                        href="/apply"
+                        className="rounded-full bg-[#1C1E1F] px-8 py-3 text-lg font-medium text-white lg:text-xl"
                         >
                         Apply to be Volunteer
                         </Link>
 
-                        <div className="flex gap-6">
+                        <div className="flex flex-col gap-4 sm:flex-row lg:gap-6">
                         <Link
                             href="/admin/sign-in"
-                            className="rounded-full border border-black px-8 py-3 text-xl font-medium text-black"
+                            className="rounded-full border border-black px-8 py-3 text-lg font-medium text-black lg:text-xl"
                         >
                             Admin Sign-in
                         </Link>
 
                         <Link
                             href="/sign-in"
-                            className="rounded-full border border-black px-8 py-3 text-xl font-medium text-black"
+                            className="rounded-full border border-black px-8 py-3 text-lg font-medium text-black lg:text-xl"
                         >
                             Volunteer Sign-in
                         </Link>
