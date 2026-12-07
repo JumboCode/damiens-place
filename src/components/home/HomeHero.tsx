@@ -10,7 +10,6 @@
 // TODO: add imports
 import Link from "next/link";
 
-
 /**
  * HomeHero
  *
@@ -22,17 +21,18 @@ import Link from "next/link";
  */
 export default function HomeHero() {
     return (
-        <section>
-            {/* TODO: illustration, background circles, headline, subtext (Figma) */}
-            <section className="relative overflow-hidden">
-                <div aria-hidden="true" className="pointer-events-none absolute left-8 top-32 h-[650px] w-[650px] rounded-full bg-[#FCF1F3]">
-                </div>
+        <section className="relative overflow-hidden">
+            <div
+                aria-hidden="true"
+                className="pointer-events-none absolute left-20 top-24 h-[650px] w-[650px] rounded-full bg-[#FCF1F3]"
+            />
 
-                <div aria-hidden="true" className="absolute -right-20 -top-20 h-[600px] w-[600px] rounded-full bg-[#F8E6E9]">
-                </div>
-            </section>
+            <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-20 -top-20 h-[600px] w-[600px] rounded-full bg-[#F8E6E9]"
+            />
 
-            <div className="relative z-10 grid grid-cols-2 items-center">
+            <div className="relative z-10 grid grid-cols-2 items-start gap-8">
                 <svg
                     width="683"
                     height="902"
@@ -40,7 +40,7 @@ export default function HomeHero() {
                     fill="none"
                     xmlns="http://www.w3.org/2000/svg"
                     xmlnsXlink="http://www.w3.org/1999/xlink"
-                    className="h-auto w-full"
+                    className="h-auto w-full max-w-[900px] max-h-[100vh]"
                     aria-hidden="true"
                 >
                     <path
@@ -158,9 +158,14 @@ export default function HomeHero() {
                     />
                     <path
                         d="M175.172 479.98C205.097 373.116 273.749 193.803 395.21 191.992C518.432 190.181 608.208 365.871 643.414 479.98"
-                        strokeWidth="5.8"
+                        strokeWidth="7.6"
                         strokeLinecap="round"
-                        strokeLinejoin="round"
+                        stroke="#25292B"
+                    />
+                    <path
+                        d="M175.172 479.98C205.097 373.116 273.749 193.803 395.21 191.992C518.432 190.181 608.208 365.871 643.414 479.98"
+                        strokeWidth="4"
+                        strokeLinecap="round"
                         stroke="white"
                     />
                     <path
@@ -259,31 +264,47 @@ export default function HomeHero() {
                     </defs>
                 </svg>
 
-                <div className="flex flex-col items-end text-right">
-                    <h1 className="text-right font-['Noto_Serif_SC'] text-[96px] font-bold not-italic leading-normal text-[#1C1E1F]">
-                        Hunger ends, when hands are lend
+                <div className="flex flex-col items-end pr-12 pt-24 text-right">
+                    <h1 className="font-['Noto_Serif_SC'] text-[96px] font-bold not-italic leading-[1.3] text-[#1C1E1F]">
+                        Hunger ends,
+                        <br />
+                        when hands
+                        <br />
+                        are lent
                     </h1>
-                    <p className="text-right font-['Inclusive_Sans'] text-[24px] font-normal not-italic leading-normal text-[#1C1E1F]">
-                        Join Damien&rsquo;s Food Pantry, help end hunger in the South Coast region of Massachusetts
-                    </p>
-                </div>
 
-                <div className="flex flex-col items-end gap-6">
-                    <Link href="/apply" className="rounded-full bg-[#1C1C1C] px-8 py-3 text-xl font-medium text-white">
+                    <p className="mt-8 font-['Inclusive_Sans'] text-[24px] font-normal not-italic leading-[1.3] text-[#1C1E1F]">
+                        Join Damien&rsquo;s Food Pantry, help end hunger in 
+                        <br />
+                        the South Coast region of Massachusetts
+                    </p>
+
+                    <div className="mt-16 flex flex-col items-end gap-6">
+                        <Link
+                            href="/apply"
+                            className="rounded-full bg-[#1C1E1F] px-8 py-3 text-xl font-medium text-white"
+                        >
                         Apply to be Volunteer
-                    </Link>
-                    <div className="flex gap-6">
-                        <Link href="/admin/sign-in" className="rounded-full border border-black px-8 py-3 text-xl font-medium text-black">
+                        </Link>
+
+                        <div className="flex gap-6">
+                        <Link
+                            href="/admin/sign-in"
+                            className="rounded-full border border-black px-8 py-3 text-xl font-medium text-black"
+                        >
                             Admin Sign-in
                         </Link>
 
-                        <Link href="/volunteer/sign-in" className="rounded-full border border-black px-8 py-3 text-xl font-medium text-black">
+                        <Link
+                            href="/sign-in"
+                            className="rounded-full border border-black px-8 py-3 text-xl font-medium text-black"
+                        >
                             Volunteer Sign-in
                         </Link>
                     </div>
                 </div>
-
             </div>
-        </section>
-    );
+        </div>
+    </section>
+);
 }
