@@ -10,6 +10,7 @@ import {
   decideApplicant,
   fetchApplicants,
   fetchApplicantDetail,
+  fetchVolunteers,
 } from "./admin-api";
 
 const originalFetch = global.fetch;
@@ -191,6 +192,89 @@ describe("fetchApplicants", () => {
     expect(await fetchApplicants()).toEqual({
       ok: false,
       message: "Could not load applicants.",
+    });
+  });
+});
+
+describe("fetchVolunteers", () => {
+  const volunteers = [
+    {
+      id: "v1",
+      firstName: "Jane",
+      lastName: "Doe",
+      email: "jane@example.com",
+      cellPhone: "555-123-4567",
+      status: "ACTIVE",
+      positions: [{ id: "p1", name: "Stocking" }],
+      totalMinutes: 120,
+    },
+  ];
+
+  it("returns volunteers and calls the correct endpoint", async () => {
+    mockFetch(200, async () => ({ volunteers }));
+
+    expect(await fetchVolunteers()).toEqual({ ok: true, volunteers });
+    expect(global.fetch).toHaveBeenCalledWith("/api/admin/volunteers");
+  });
+
+  it("accepts an empty volunteers array", async () => {
+    mockFetch(200, async () => ({ volunteers: [] }));
+
+    expect(await fetchVolunteers()).toEqual({ ok: true, volunteers: [] });
+  });
+
+  it.each([
+    { body: null },
+    { body: "invalid" },
+    { body: {} },
+    { body: { volunteers: null } },
+    { body: { volunteers: {} } },
+  ])("rejects an invalid successful response: $body", async ({ body }) => {
+    mockFetch(200, async () => body);
+
+    expect(await fetchVolunteers()).toEqual({
+      ok: false,
+      message: "Invalid volunteers response.",
+    });
+  });
+
+  it("returns the server's error message", async () => {
+    mockFetch(403, async () => ({ error: "Forbidden" }));
+
+    expect(await fetchVolunteers()).toEqual({
+      ok: false,
+      message: "Forbidden",
+    });
+  });
+
+  it("returns a fallback when the server provides no error message", async () => {
+    mockFetch(500, async () => ({}));
+
+    expect(await fetchVolunteers()).toEqual({
+      ok: false,
+      message: "Something went wrong.",
+    });
+  });
+
+  it("handles a response that is not valid JSON", async () => {
+    mockFetch(200, async () => {
+      throw new Error("Invalid JSON");
+    });
+
+    await expect(fetchVolunteers()).resolves.toEqual({
+      ok: false,
+      message: "Could not load volunteers.",
+    });
+  });
+
+  it("handles a network failure without throwing", async () => {
+    global.fetch = jest
+      .fn()
+      .mockRejectedValue(new Error("offline")) as unknown as typeof fetch;
+
+    await expect(fetchVolunteers()).resolves.toEqual({
+      ok: false,
+      message: "Could not load volunteers.",
     });
   });
 });
