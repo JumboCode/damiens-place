@@ -1,16 +1,13 @@
 /**
  * page.tsx
  *
- * Placeholder page for resources section of volunteer dashboard.
+ * Displays the resources section of the volunteer dashboard.
  *
- * Author: Natalie
+ * Author: Natalie, Adrien, and Carter
  * Date Created: 11/18/26
  */
+import ResourcesList from "@/components/volunteer/ResourcesList";
+
 export default function VolunteerResourcesPage() {
-  return (
-    <section className="p-6">
-      <h1>Resources</h1>
-      <p>Coming soon.</p>
-    </section>
-  );
+  return <ResourcesList />;
 }
