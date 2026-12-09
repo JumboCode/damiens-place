@@ -60,7 +60,7 @@ export default function VolunteersTable() {
           border-input-regular-frame bg-input-box px-4 py-3
           hover:border-input-hover-frame
           focus-within:border-input-focus-frame
-          focus-within:ring-2 focus-within:ring-primary"
+          focus-within:ring-2 focus-within:ring-input-focus-frame"
       >
         <Search
           aria-hidden="true"
