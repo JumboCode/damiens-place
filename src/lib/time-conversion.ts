@@ -5,7 +5,7 @@
  * stores everything in UTC, but the pantry thinks in local time, so every date,
  * time, and month in the app goes through here
  *
- * Author: Natalie Phua, Jeremiah, Abby
+ * Author: Natalie Phua, Jeremiah, Abby, Rim, Nirvaan
  * Date Created: 11/5/2026
  */
 

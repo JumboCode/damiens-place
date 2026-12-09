@@ -3,7 +3,7 @@
  *
  * Displays volunteers monthly hour history, total time, and individual entries, select months
  *
- * Author: Abby, Jeremiah
+ * Author: Abby, Jeremiah, Rim, Nirvaan
  * Date Created: 12/1/26
  */
 "use client";
