@@ -222,7 +222,6 @@ export type VolunteersResult =
  *
  * @returns VolunteersResult - volunteer list or failure with error message
  */ export async function fetchVolunteers(): Promise<VolunteersResult> {
-  // TODO: GET /api/admin/volunteers. Same rules as fetchApplicants: never throws.
   try {
     const response = await fetch("/api/admin/volunteers");
     const body = await response.json();
