@@ -199,3 +199,47 @@ export async function fetchApplicants(): Promise<ApplicantsResult> {
     return { ok: false, message: "Could not load applicants." };
   }
 }
+
+export type VolunteerSummary = {
+  id: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  cellPhone: string;
+  status: "ACTIVE" | "INACTIVE";
+  positions: { id: string; name: string }[];
+  totalMinutes: number;
+};
+
+export type VolunteersResult =
+  { ok: true; volunteers: VolunteerSummary[] } | { ok: false; message: string };
+
+/**
+ * fetchVolunteers
+ *
+ * calls GET /api/admin/volunteers and returns volunteers,
+ * newest first. does not throw. failure comes back as an error message
+ *
+ * @returns VolunteersResult - volunteer list or failure with error message
+ */ export async function fetchVolunteers(): Promise<VolunteersResult> {
+  try {
+    const response = await fetch("/api/admin/volunteers");
+    const body = await response.json();
+
+    if (response.ok) {
+      if (
+        typeof body !== "object" ||
+        body === null ||
+        !("volunteers" in body) ||
+        !Array.isArray(body.volunteers)
+      ) {
+        return { ok: false, message: "Invalid volunteers response." };
+      }
+
+      return { ok: true, volunteers: body.volunteers };
+    }
+    return { ok: false, message: body?.error ?? "Something went wrong." };
+  } catch {
+    return { ok: false, message: "Could not load volunteers." };
+  }
+}
