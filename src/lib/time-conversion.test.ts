@@ -12,6 +12,7 @@ import {
   formatDuration,
   formatMonth,
   formatPantry,
+  pantryDateAndTime,
   pantryDateTimeToUtc,
   pantryMonthKey,
   pantryMonthRange,
@@ -144,5 +145,28 @@ describe("formatDuration", () => {
 
   it("formats zero minutes", () => {
     expect(formatDuration(0)).toBe("0min");
+  });
+});
+
+describe("pantryDateAndTime returns properly formatted date and time", () => {
+  it("summer moment converts properly", () => {
+    expect(pantryDateAndTime("2022-07-15T18:00:00Z")).toEqual({
+      date: "2022-07-15",
+      time: "14:00",
+    });
+  });
+
+  it("winter moment converts properly", () => {
+    expect(pantryDateAndTime("2022-01-15T18:00:00Z")).toEqual({
+      date: "2022-01-15",
+      time: "13:00",
+    });
+  });
+
+  it("late night moment converts properly", () => {
+    expect(pantryDateAndTime("2022-07-16T01:00:00Z")).toEqual({
+      date: "2022-07-15",
+      time: "21:00",
+    });
   });
 });

@@ -192,3 +192,24 @@ export function formatDuration(minutes: number): string {
     return `${remainingMinutes}min`;
   }
 }
+
+/**
+ * pantryDateAndTime
+ *
+ * Format inputted date and time.
+ *
+ * @param date - date string
+ * @param time - time string
+ * @returns { date: "YYYY-MM-DD", time: 24-hour "HH:mm" }
+ * @throws RangeError if not a real date
+ */
+export function pantryDateAndTime(value: Date | string): {
+  date: string;
+  time: string;
+} {
+  const p = pantryParts(value);
+  return {
+    date: `${p.year}-${pad(p.month)}-${pad(p.day)}`,
+    time: `${pad(p.hour)}:${pad(p.minute)}`,
+  };
+}

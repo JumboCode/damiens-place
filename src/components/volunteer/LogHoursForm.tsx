@@ -16,10 +16,13 @@ import FormTextArea from "@/components/application/FormTextArea";
 import CommonDropdown from "@/components/common/CommonDropdown";
 import CommonButton from "@/components/common/CommonButton";
 import { validateLogHours } from "@/lib/log-hours-validation";
+import { pantryDateAndTime } from "@/lib/time-conversion";
 import {
   logHours,
+  editHourLog,
   type LogHoursInput,
   type Volunteer,
+  type HourLog,
 } from "@/lib/volunteer-api";
 import ConfirmModal from "@/components/common/ConfirmModal";
 
@@ -29,9 +32,13 @@ import ConfirmModal from "@/components/common/ConfirmModal";
  * @params - volunteerId
  * @returns the log hours form and a popup after a successful submission.
  */
-export default function LogHoursForm({ volunteerId }: { volunteerId: string }) {
-  // DONE: state for the fields, the field errors, the positions, the server error, and submitting
-
+export default function LogHoursForm({
+  volunteerId,
+  hourLog,
+}: {
+  volunteerId: string;
+  hourLog?: HourLog;
+}) {
   const EMPTY_FIELDS: LogHoursInput = {
     date: "",
     startTime: "",
@@ -40,12 +47,36 @@ export default function LogHoursForm({ volunteerId }: { volunteerId: string }) {
     notes: "",
   };
 
-  const [fields, setFields] = useState<LogHoursInput>(EMPTY_FIELDS);
+  const [fields, setFields] = useState<LogHoursInput>(() => {
+    if (!hourLog) return EMPTY_FIELDS;
+    const start = pantryDateAndTime(hourLog.startsAt);
+    const end = pantryDateAndTime(hourLog.endsAt);
+
+    let notes = "";
+    if (hourLog.notes != null) {
+      notes = hourLog.notes;
+    }
+
+    return {
+      date: start.date,
+      startTime: start.time,
+      endTime: end.time,
+      positionId: hourLog.positionId,
+      notes: notes,
+    };
+  });
+
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [positions, setPositions] = useState<Volunteer["positions"]>([]);
   const [serverError, setServerError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+
+  // edit mode (Figma): Discard and Save buttons, and the three pop-ups. Save -> "Are you sure?" -> editHourLog -> "Changes Saved". Discard -> "Are you sure?" -> back to the hours page.
+  const isEditMode = hourLog !== undefined;
+  const [modal, setModal] = useState<
+    "confirmSave" | "confirmDiscard" | "saved" | null
+  >(null);
 
   useEffect(() => {
     async function loadPositions() {
@@ -78,6 +109,11 @@ export default function LogHoursForm({ volunteerId }: { volunteerId: string }) {
     setFieldErrors(errors);
 
     if (Object.keys(errors).length > 0) {
+      return;
+    }
+
+    if (isEditMode) {
+      setModal("confirmSave");
       return;
     }
 
@@ -175,19 +211,67 @@ export default function LogHoursForm({ volunteerId }: { volunteerId: string }) {
           </p>
         )}
 
-        <CommonButton
-          type="submit"
-          title="Submit"
-          disabled={submitting}
-          size="md"
-          fullWidth
-        />
+        <div className="flex flex-col gap-3 sm:flex-row sm:justify-end">
+          {isEditMode && (
+            <CommonButton
+              type="button"
+              title="Discard"
+              onClick={() => setModal("confirmDiscard")}
+              disabled={submitting}
+              size="md"
+            />
+          )}
+
+          <CommonButton
+            type="submit"
+            title={isEditMode ? "Save" : "Submit"}
+            disabled={submitting}
+            size="md"
+            fullWidth={!isEditMode}
+          />
+        </div>
       </form>
 
-      {submitted && (
+      {modal === "confirmSave" && hourLog && (
         <ConfirmModal
-          title="Response submitted"
-          content="Your Volunteer Time has been recorded. Go to your profile to check the updates."
+          title="Are you sure?"
+          content="Do you want to save these changes?"
+          busy={submitting}
+          onCancel={() => setModal(null)}
+          onConfirm={async () => {
+            if (submitting) return;
+
+            setSubmitting(true);
+            const result = await editHourLog(volunteerId, hourLog.id, fields);
+            setSubmitting(false);
+
+            if (result.ok) {
+              setModal("saved");
+            } else {
+              setModal(null);
+              setServerError(result.message);
+            }
+          }}
+        />
+      )}
+
+      {modal === "confirmDiscard" && (
+        <ConfirmModal
+          title="Are you sure?"
+          content="You will lose all the changes after exiting from this page."
+          onCancel={() => setModal(null)}
+          onConfirm={() => router.push(hoursPath)}
+        />
+      )}
+
+      {(submitted || modal === "saved") && (
+        <ConfirmModal
+          title={modal === "saved" ? "Changes Saved" : "Response submitted"}
+          content={
+            modal === "saved"
+              ? "Your changes have been saved."
+              : "Your Volunteer Time has been recorded. Go to your profile to check the updates."
+          }
           icon={
             <span className="grid size-24 place-items-center rounded-full bg-primary text-primary-foreground">
               <Check size={40} aria-hidden="true" />
