@@ -4,11 +4,12 @@
  * calls POST and sends approval or rejection and returns if succeeded or not
  * calls GET and sends approval or rejects if succeeded or not
  *
- * Author: Abby, Alex, Carter, Jeremiah
+ * Author: Abby, Alex, Carter, Jeremiah, Elijah
  * Date Created: 11/06/26
  */
 import { ApplicantStatus, DayOfWeek } from "../generated/prisma/enums";
 import type { Volunteer } from "../generated/prisma/client";
+import type { Volunteer as VolunteerProfile, HourLog } from "./volunteer-api";
 
 export type Decision = "approve" | "reject";
 
@@ -197,5 +198,61 @@ export async function fetchApplicants(): Promise<ApplicantsResult> {
     return { ok: false, message: body?.error ?? "Something went wrong" };
   } catch {
     return { ok: false, message: "Could not load applicants." };
+  }
+}
+
+export type AdminVolunteerResult =
+  | {
+      ok: true;
+      volunteer: VolunteerProfile;
+      hourLogs: HourLog[];
+      totalMinutes: number;
+      monthMinutes: number | null;
+    }
+  | { ok: false; message: string; notFound: boolean };
+
+/**
+ * GET a volunteer's profile and hour history using their encoded id
+ * with an optional month. returns the profile and hour history on success
+ * or a message on failure, including fetch and json parsing failures.
+ * notFound only triggered by 404
+ */
+export async function fetchAdminVolunteer(
+  id: string,
+  month?: string,
+): Promise<AdminVolunteerResult> {
+  let notFound = false;
+
+  try {
+    const url = `/api/admin/volunteers/${encodeURIComponent(id)}${
+      month !== undefined ? `?month=${encodeURIComponent(month)}` : ""
+    }`;
+
+    const response = await fetch(url, {
+      method: "GET",
+    });
+    notFound = response.status === 404;
+    const data = await response.json();
+
+    if (response.ok) {
+      return {
+        ok: true,
+        volunteer: data.volunteer,
+        hourLogs: data.hourLogs,
+        totalMinutes: data.totalMinutes,
+        monthMinutes: data.monthMinutes,
+      };
+    }
+
+    return {
+      ok: false,
+      message:
+        typeof data?.error === "string"
+          ? data.error
+          : "Unable to load volunteer.",
+      notFound,
+    };
+  } catch {
+    return { ok: false, message: "Unable to load volunteer.", notFound };
   }
 }
