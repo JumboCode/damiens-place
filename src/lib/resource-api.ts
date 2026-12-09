@@ -7,7 +7,6 @@
  * Date created: December 7, 2026
  */
 
-
 export type Resource = {
   id: string;
   title: string;
@@ -15,8 +14,7 @@ export type Resource = {
 };
 
 export type ResourcesResult =
-  | { ok: true; resources: Resource[] }
-  | { ok: false; message: string };
+  { ok: true; resources: Resource[] } | { ok: false; message: string };
 
 /**
  * fetchResources
