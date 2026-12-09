@@ -3,7 +3,7 @@
  *
  * Displays volunteers monthly hour history, total time, and individual entries, select months
  *
- * Author: Abby, Jeremiah
+ * Author: Abby, Jeremiah, Rim, Nirvaan
  * Date Created: 12/1/26
  */
 "use client";
@@ -13,6 +13,7 @@ import { pantryMonthKey, formatDuration } from "@/lib/time-conversion";
 import { fetchHourHistory, type HourLog } from "@/lib/volunteer-api";
 import MonthSelector from "@/components/MonthSelector";
 import { SquarePen } from "lucide-react";
+import Link from "next/link";
 
 /**
  * HoursHistory src/components/volunteer/
@@ -29,7 +30,13 @@ import { SquarePen } from "lucide-react";
  *   Display message if fetch fails
  */
 
-export default function HoursHistory({ volunteerId }: { volunteerId: string }) {
+export default function HoursHistory({
+  volunteerId,
+  canEdit = false,
+}: {
+  volunteerId: string;
+  canEdit?: boolean;
+}) {
   // "YYYY-MM", starting on the current month
   const [month, setMonth] = useState(() => pantryMonthKey(new Date()));
   const [loading, setLoading] = useState(true);
@@ -97,7 +104,7 @@ export default function HoursHistory({ volunteerId }: { volunteerId: string }) {
                 <th className="w-[20%] px-3 py-2 text-lg font-medium text-[#666666]">
                   End Time
                 </th>
-                <th className="w-[20%] px-3 py-2 text-lg font-medium text-[#666666]"></th>
+                {canEdit && <th className="w-[20%]" />}
               </tr>
             </thead>
 
@@ -136,9 +143,17 @@ export default function HoursHistory({ volunteerId }: { volunteerId: string }) {
                     })}
                   </td>
 
-                  <td className="bg-[#F3F1F2] px-3 py-2">
-                    <SquarePen size={18} className="ml-auto text-gray-400" />
-                  </td>
+                  {canEdit && (
+                    <td className="bg-[#F3F1F2] px-3 py-2">
+                      <Link
+                        href={`/volunteer/${encodeURIComponent(volunteerId)}/log-hours/${encodeURIComponent(log.id)}`}
+                        aria-label="Edit hour log"
+                        className="ml-auto block w-fit text-gray-400 hover:text-gray-700"
+                      >
+                        <SquarePen size={18} aria-hidden="true" />
+                      </Link>
+                    </td>
+                  )}
                 </tr>
               ))}
             </tbody>

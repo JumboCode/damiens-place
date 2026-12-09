@@ -8,6 +8,7 @@
  */
 import RecordHoursButton from "@/components/volunteer/RecordHoursButton";
 import HoursHistory from "@/components/volunteer/HoursHistory";
+import { getVolunteerSessionId } from "@/lib/volunteer-session";
 
 export default async function VolunteerHoursPage({
   params,
@@ -15,10 +16,13 @@ export default async function VolunteerHoursPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
+  const sessionId = await getVolunteerSessionId();
+  // Only the volunteer who owns these hours can edit them
+  const canEdit = sessionId === id;
 
   return (
     <>
-      <HoursHistory volunteerId={id} />
+      <HoursHistory volunteerId={id} canEdit={canEdit} />
       <div className="mt-10">
         <RecordHoursButton volunteerId={id} />
       </div>

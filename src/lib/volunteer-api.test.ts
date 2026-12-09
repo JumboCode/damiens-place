@@ -6,10 +6,12 @@
  * Author: William
  * Date created: 15 November 2026
  */
+import { describe } from "node:test";
 import {
   fetchVolunteer,
   logoutVolunteer,
   logHours,
+  editHourLog,
   type LogHoursInput,
   type Volunteer,
   fetchHourHistory,
@@ -238,6 +240,22 @@ describe("fetchHourHistory", () => {
     });
   });
 
+  it("fetches hour history without a month when there's no month", async () => {
+    const history = {
+      hourLogs: [],
+      totalMinutes: 0,
+      monthMinutes: 0,
+    };
+    mockFetch(200, async () => history);
+
+    expect(await fetchHourHistory("v1")).toEqual({ ok: true, ...history });
+
+    expect(global.fetch).toHaveBeenCalledWith(
+      "/api/volunteers/v1/hour-history",
+      { method: "GET" },
+    );
+  });
+
   it("returns a failure when the API returns an error", async () => {
     mockFetch(500, async () => ({ error: "Internal server error" }));
 
@@ -277,6 +295,69 @@ describe("fetchHourHistory", () => {
       ok: false,
       message: "Unable to load hour history.",
       notFound: false,
+    });
+  });
+});
+
+describe("editHourLog", () => {
+  const input = {
+    date: "2099-01-01",
+    startTime: "18:00",
+    endTime: "20:00",
+    positionId: "pos1",
+    notes: "",
+  };
+
+  it("PATCH successfully returns a 200", async () => {
+    mockFetch(200, async () => ({ hourLog: { id: "log1" } }));
+
+    expect(await editHourLog("v1", "log1", input)).toEqual({ ok: true });
+
+    expect(global.fetch).toHaveBeenCalledWith(
+      "/api/volunteers/v1/hour-logs/log1",
+      {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...input, notes: null }),
+      },
+    );
+  });
+
+  it("PATCH returns a 400 upon an unsuccessful call", async () => {
+    mockFetch(400, async () => ({ error: "Could not update hours." }));
+
+    expect(await editHourLog("v1", "log1", input)).toEqual({
+      ok: false,
+      message: "Could not update hours.",
+    });
+  });
+
+  it("PATCH returns a 404 upon page not found", async () => {
+    mockFetch(404, async () => ({ error: "Could not access page." }));
+
+    expect(await editHourLog("v1", "log1", input)).toEqual({
+      ok: false,
+      message: "Could not access page.",
+    });
+  });
+
+  it("PATCH returns a 500 upon internal server error", async () => {
+    mockFetch(500, async () => ({ error: "Could not update hours." }));
+
+    expect(await editHourLog("v1", "log1", input)).toEqual({
+      ok: false,
+      message: "Could not update hours.",
+    });
+  });
+
+  it("returns a failure without throwing when fetch fails", async () => {
+    global.fetch = jest
+      .fn()
+      .mockRejectedValue(new Error("offline")) as unknown as typeof fetch;
+
+    expect(await editHourLog("v1", "log1", input)).toEqual({
+      ok: false,
+      message: "Could not update hours.",
     });
   });
 });

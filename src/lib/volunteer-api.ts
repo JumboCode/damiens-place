@@ -159,13 +159,14 @@ export type HourHistoryResult =
  */
 export async function fetchHourHistory(
   id: string,
-  month: string,
+  month?: string,
 ): Promise<HourHistoryResult> {
   let notFound = false;
 
   try {
+    const monthQuery = month ? `?month=${encodeURIComponent(month)}` : "";
     const response = await fetch(
-      `/api/volunteers/${encodeURIComponent(id)}/hour-history?month=${encodeURIComponent(month)}`,
+      `/api/volunteers/${encodeURIComponent(id)}/hour-history${monthQuery}`,
       {
         method: "GET",
       },
@@ -197,4 +198,53 @@ export async function fetchHourHistory(
       notFound: false,
     };
   }
+}
+
+/**
+ * editHourLog
+ *
+ * PATCHES the edits to logHours
+ *
+ * @param id: volunteer id
+ * @param input: the details of the hour log, including date, start and end times, position, and optional notes
+ * @param logId: id for the login
+ *
+ * @returns ok:true *if* the PATCH is successful
+ * @returns ok:false *if* the PATCH is unsuccessful, along with an error message
+ *
+ * Authors: Rim and Nirvaan 12/2/2026
+ */ export async function editHourLog(
+  id: string,
+  logId: string,
+  input: LogHoursInput,
+): Promise<LogHoursResult> {
+  try {
+    const response = await fetch(
+      `/api/volunteers/${encodeURIComponent(id)}/hour-logs/${encodeURIComponent(logId)}`,
+      {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          date: input.date,
+          startTime: input.startTime,
+          endTime: input.endTime,
+          positionId: input.positionId,
+          notes: input.notes.trim() === "" ? null : input.notes,
+        }),
+      },
+    );
+
+    if (response.status === 200) {
+      return { ok: true };
+    }
+    if (response.status === 400 || response.status == 404) {
+      const body = await response.json();
+      return { ok: false, message: body.error };
+    }
+  } catch {
+    return { ok: false, message: "Could not update hours." };
+  }
+
+  // return error for 500 or failed fetch
+  return { ok: false, message: "Could not update hours." };
 }
