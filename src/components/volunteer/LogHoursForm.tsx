@@ -72,10 +72,10 @@ export default function LogHoursForm({
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
-  // edit mode (Figma): Discard and Save buttons, and the three pop-ups. Save -> "Are you sure?" -> editHourLog -> "Changes Saved". Discard -> "Are you sure?" -> back to the hours page.
+  // edit mode (Figma): Discard and Save buttons, and the three pop-ups. Save -> editHourLog -> "Changes Saved". Discard -> "Are you sure?" -> back to the hours page. Back arrow -> "Are you sure?" -> back to the profile.
   const isEditMode = hourLog !== undefined;
   const [modal, setModal] = useState<
-    "confirmSave" | "confirmDiscard" | "saved" | null
+    "confirmDiscard" | "confirmLeave" | "saved" | null
   >(null);
 
   useEffect(() => {
@@ -112,17 +112,18 @@ export default function LogHoursForm({
       return;
     }
 
-    if (isEditMode) {
-      setModal("confirmSave");
-      return;
-    }
-
     setSubmitting(true);
-    const result = await logHours(volunteerId, fields);
+    const result = hourLog
+      ? await editHourLog(volunteerId, hourLog.id, fields)
+      : await logHours(volunteerId, fields);
     setSubmitting(false);
 
     if (result.ok) {
-      setSubmitted(true);
+      if (isEditMode) {
+        setModal("saved");
+      } else {
+        setSubmitted(true);
+      }
     } else {
       setServerError(result.message);
     }
@@ -136,6 +137,12 @@ export default function LogHoursForm({
     <div className="flex flex-col gap-6 px-12 py-4">
       <Link
         href={profilePath}
+        // edit mode asks before leaving, so unsaved changes aren't lost by accident
+        onNavigate={(event) => {
+          if (!isEditMode) return;
+          event.preventDefault();
+          setModal("confirmLeave");
+        }}
         className="flex w-fit items-center gap-3 transition-colors duration-200 hover:text-muted-foreground"
       >
         <ArrowLeft size={24} />
@@ -232,35 +239,21 @@ export default function LogHoursForm({
         </div>
       </form>
 
-      {modal === "confirmSave" && hourLog && (
+      {modal === "confirmDiscard" && (
         <ConfirmModal
           title="Are you sure?"
-          content="Do you want to save these changes?"
-          busy={submitting}
+          content="This decision cannot be undone."
           onCancel={() => setModal(null)}
-          onConfirm={async () => {
-            if (submitting) return;
-
-            setSubmitting(true);
-            const result = await editHourLog(volunteerId, hourLog.id, fields);
-            setSubmitting(false);
-
-            if (result.ok) {
-              setModal("saved");
-            } else {
-              setModal(null);
-              setServerError(result.message);
-            }
-          }}
+          onConfirm={() => router.push(hoursPath)}
         />
       )}
 
-      {modal === "confirmDiscard" && (
+      {modal === "confirmLeave" && (
         <ConfirmModal
           title="Are you sure?"
           content="You will lose all the changes after exiting from this page."
           onCancel={() => setModal(null)}
-          onConfirm={() => router.push(hoursPath)}
+          onConfirm={() => router.push(profilePath)}
         />
       )}
 
@@ -269,7 +262,7 @@ export default function LogHoursForm({
           title={modal === "saved" ? "Changes Saved" : "Response submitted"}
           content={
             modal === "saved"
-              ? "Your changes have been saved."
+              ? "Your change has been saved. Go to your profile to check the updates."
               : "Your Volunteer Time has been recorded. Go to your profile to check the updates."
           }
           icon={

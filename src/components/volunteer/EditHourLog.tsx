@@ -1,8 +1,8 @@
 /*
  * EditHourLog.tsx
- * 
- * opens a volunteer's existing hour log for editing 
- * 
+ *
+ * opens a volunteer's existing hour log for editing
+ *
  * Authors: Rim & Nirvaan
  * Date Created: 12/9/2026
  */
@@ -14,7 +14,7 @@ import LogHoursForm from "./LogHoursForm";
 
 /**
  * Loads a volunteer's hour history and finds the entry matching the log ID
- * 
+ *
  * @params the volunteer id and the id of the hour log to edit
  * @returns the prefilled edit form or a loading/error/not-found message
  */
@@ -25,7 +25,6 @@ export default function EditHourLog({
   volunteerId: string;
   logId: string;
 }) {
-
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [found, setFound] = useState<HourLog | null>(null);

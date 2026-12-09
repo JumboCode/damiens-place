@@ -1,11 +1,10 @@
 /**
  * page.tsx
- * 
+ *
  * Opens the edit form for a signed-in volunteer’s own hour log.
  *
  * By Rim and Nirvaan
  */
-
 
 /** Displays the log hours form for a signed-in volunteer. */
 import { redirect } from "next/navigation";
