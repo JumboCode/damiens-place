@@ -18,18 +18,22 @@ import { LogOut } from "lucide-react";
 
 export default function NavBar() {
   const pathname = usePathname();
-  if (pathname.startsWith("/volunteer/") || pathname.startsWith("/admin/"))
+  if (
+    pathname.startsWith("/volunteer/") ||
+    ((pathname.startsWith("/admin/") && pathname !== "/admin/sign-in"))
+  ) {
     return null;
+  }
 
   return (
-    <nav className="mb-6 w-full items-center justify-between flex px-4 py-3 bg-primary md:mb-10">
-      <Link href="/" className="flex items-center gap-3">
+    <nav className="mb-6 flex w-full items-center justify-between gap-3 bg-primary px-3 py-3 sm:px-4 md:mb-10">
+      <Link href="/" className="flex min-w-0 items-center gap-2 sm:gap-3">
         <Image
           src={logo1}
           alt="Damien's Food Pantry logo"
-          className="h-8 w-8 object-contain"
+          className="h-8 w-8 shrink-0 object-contain"
         />
-        <span className="text-base font-semibold text-white">
+        <span className="whitespace-nowrap text-sm font-semibold text-white sm:text-base">
           Damien’s Food Pantry
         </span>
       </Link>
@@ -38,9 +42,9 @@ export default function NavBar() {
         href="https://damiensfoodpantry.org/"
         target="_blank"
         rel="noopener noreferrer"
-        className="flex items-center gap-2 text-white hover:opacity-80"
+        className="flex shrink-0 items-center gap-1 text-white hover:opacity-80 sm:gap-2"
       >
-        <span className="text-white text-sm font-medium">
+        <span className="text-xs font-medium text-white sm:text-sm">
           visit our website
         </span>
         <LogOut className="h-4 w-4" aria-hidden="true" />
