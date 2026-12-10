@@ -381,7 +381,7 @@ export default function ApplicationFormShell() {
   }
 
   return (
-    <div>
+    <div className="mt-8 md:mt-16">
       <div className="flex min-h-screen flex-col px-6 mb-10 md:px-12">
         <h1 className="text-center">Volunteer Application Form</h1>
 

@@ -23,7 +23,7 @@ export default function AuthPageLayout({
   children,
 }: AuthPageLayoutProps) {
   return (
-    <main className="-mt-6 flex min-h-[calc(100dvh-3.5rem)] items-center justify-center bg-background px-4 py-4 md:-mt-10">
+    <main className="flex min-h-[calc(100dvh-3.5rem)] items-center justify-center bg-background px-4 py-4">
       <div className="w-full max-w-md flex flex-col items-center">
         <Image
           src={logo}

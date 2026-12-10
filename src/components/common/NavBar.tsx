@@ -26,7 +26,7 @@ export default function NavBar() {
   }
 
   return (
-    <nav className="mb-6 flex w-full items-center justify-between gap-3 bg-primary px-3 py-3 sm:px-4 md:mb-10">
+    <nav className="flex w-full items-center justify-between gap-3 bg-primary px-3 py-3 sm:px-4">
       <Link href="/" className="flex min-w-0 items-center gap-2 sm:gap-3">
         <Image
           src={logo1}

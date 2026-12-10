@@ -19,7 +19,7 @@ import Link from "next/link";
  */
 export default function HomeHero() {
   return (
-    <section className="relative -mt-6 flex min-h-[calc(100dvh-3.5rem)] flex-col overflow-hidden md:-mt-10">
+    <section className="relative flex min-h-[calc(100dvh-3.5rem)] flex-col overflow-hidden">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute left-1/2 top-12 h-75 w-75 -translate-x-1/2 rounded-full bg-[#FCF1F3] lg:left-10 lg:top-24 lg:h-162.5 lg:w-162.5 lg:translate-x-0"

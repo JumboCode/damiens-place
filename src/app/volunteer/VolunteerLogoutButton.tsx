@@ -34,7 +34,7 @@ export default function VolunteerLogoutButton() {
       <button
         type="button"
         onClick={handleLogout}
-        className="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full border-0 bg-background px-5 py-2.5 font-medium leading-6 whitespace-nowrap"
+        className="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full border-0 bg-background px-4 py-1.5 text-xs font-medium leading-5 whitespace-nowrap sm:text-sm"
       >
         Log out
       </button>

@@ -25,22 +25,24 @@ export default async function AdminLayout({
   return (
     <ClerkProvider>
       <div>
-        <div className="inline-flex h-full w-full items-center justify-between bg-primary px-4 py-3">
-          <div className="flex items-center justify-start gap-2">
-            <Link href="/" className="flex items-center gap-2">
+        <div className="flex w-full items-center justify-between gap-3 bg-primary px-3 py-3 sm:px-4">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+            <Link href="/" className="flex items-center gap-2 sm:gap-3">
               <Image
                 src={logo1}
                 alt="Damien's Food Pantry logo"
-                className="h-10 object-contain"
+                className="h-8 w-8 shrink-0 object-contain"
               />
-              <h3 className="text-white">Damien’s Food Pantry</h3>
+              <span className="whitespace-nowrap text-sm font-semibold text-white sm:text-base">
+                Damien’s Food Pantry
+              </span>
             </Link>
           </div>
 
           <SignOutButton redirectUrl="/admin/sign-in">
             <button
               type="button"
-              className="inline-flex font-medium shrink-0 cursor-pointer items-center justify-center rounded-[9999px] border-none bg-background px-[20px] py-[10px] leading-[24px] whitespace-nowrap"
+              className="inline-flex font-medium shrink-0 cursor-pointer items-center justify-center rounded-[9999px] border-none bg-background px-4 py-1.5 text-xs leading-5 whitespace-nowrap sm:text-sm"
             >
               Log out
             </button>
