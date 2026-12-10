@@ -37,7 +37,6 @@ export default async function AdminLayout({
             </Link>
           </div>
 
-
           <SignOutButton redirectUrl="/admin/sign-in">
             <button
               type="button"

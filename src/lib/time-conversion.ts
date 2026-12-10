@@ -5,7 +5,7 @@
  * stores everything in UTC, but the pantry thinks in local time, so every date,
  * time, and month in the app goes through here
  *
- * Author: Natalie Phua
+ * Author: Natalie Phua, Jeremiah, Abby, Rim, Nirvaan
  * Date Created: 11/5/2026
  */
 
@@ -171,4 +171,45 @@ export function formatMonth(month: string): string {
     year: "numeric",
     timeZone: "UTC",
   });
+}
+
+/**
+ * formatDuration
+ *
+ * Translate integer minutes to a string representing hours + minutes, e.g. 270 -> "4h 30min"
+ *
+ * @param minutes - the number of minutes to format
+ */
+export function formatDuration(minutes: number): string {
+  const hours = Math.floor(minutes / 60);
+  const remainingMinutes = minutes % 60;
+
+  if (hours > 0 && remainingMinutes > 0) {
+    return `${hours}h ${remainingMinutes}min`;
+  } else if (hours > 0) {
+    return `${hours}h`;
+  } else {
+    return `${remainingMinutes}min`;
+  }
+}
+
+/**
+ * pantryDateAndTime
+ *
+ * Format inputted date and time.
+ *
+ * @param date - date string
+ * @param time - time string
+ * @returns { date: "YYYY-MM-DD", time: 24-hour "HH:mm" }
+ * @throws RangeError if not a real date
+ */
+export function pantryDateAndTime(value: Date | string): {
+  date: string;
+  time: string;
+} {
+  const p = pantryParts(value);
+  return {
+    date: `${p.year}-${pad(p.month)}-${pad(p.day)}`,
+    time: `${pad(p.hour)}:${pad(p.minute)}`,
+  };
 }

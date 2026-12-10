@@ -10,6 +10,7 @@
 
 "use client";
 
+import { useEffect, useState } from "react";
 import FormField from "./FormField";
 import PdfViewer from "./PdfViewer";
 import type { OnboardingErrors, OnboardingValues } from "./onboarding";
@@ -20,6 +21,9 @@ import {
   MINORS_RELEASE_TEXT,
   WAIVER_ITEMS,
 } from "./agreement-text";
+
+// used until the handbook resource loads, or if it can't be loaded
+const FALLBACK_HANDBOOK_URL = "/documents/handbook.pdf";
 
 // Information passed from the parent component
 type OnboardingStepProps = {
@@ -37,6 +41,29 @@ export default function OnboardingStep({
   onChange,
   isMinor,
 }: OnboardingStepProps) {
+  const [handbookUrl, setHandbookUrl] = useState(FALLBACK_HANDBOOK_URL);
+
+  // Look up the handbook's current file from the resources API
+  useEffect(() => {
+    let cancelled = false;
+    async function loadHandbook() {
+      try {
+        const response = await fetch("/api/resources/handbook");
+        if (!response.ok) return;
+        const { resource } = (await response.json()) as {
+          resource: { fileUrl: string };
+        };
+        if (!cancelled) setHandbookUrl(resource.fileUrl);
+      } catch {
+        // keep the fallback handbook
+      }
+    }
+    loadHandbook();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   return (
     <div className="flex flex-col gap-10 text-base leading-relaxed">
       <h2>Part 3: Onboarding Materials</h2>
@@ -47,7 +74,7 @@ export default function OnboardingStep({
 
         <p>{HANDBOOK_INSTRUCTIONS}</p>
 
-        <PdfViewer src="/documents/handbook.pdf" title={HANDBOOK_TITLE} />
+        <PdfViewer src={handbookUrl} title={HANDBOOK_TITLE} />
       </section>
 
       {/* Volunteer waiver and agreement sections */}

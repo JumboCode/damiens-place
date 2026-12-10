@@ -18,7 +18,8 @@ import { LogOut } from "lucide-react";
 
 export default function NavBar() {
   const pathname = usePathname();
-  if (pathname.startsWith("/volunteer/") || pathname.startsWith("/admin/")) return null;
+  if (pathname.startsWith("/volunteer/") || pathname.startsWith("/admin/"))
+    return null;
 
   return (
     <nav className="mb-6 w-full items-center justify-between flex px-4 py-3 bg-primary md:mb-10">

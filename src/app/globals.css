@@ -8,14 +8,28 @@
   /* Primary and base colors */
   --primary: #953756;
   --secondary: #c75173;
+  --muted-primary: #fbe6ea;
   --primary-foreground: #ffffff;
   --muted-foreground: #6b7280;
   --text-primary: #1c1e1f;
+  --green: #1aca63;
+  --muted-green: #e3f4ea;
+  --red: #ff0000;
+  --muted-red: #fbe4e4;
+  --yellow: #ffac00;
+  --muted-yellow: #fdf1d8;
+
+  /* Dashboard colors */
+  --dashboard-frame: #e7e1e3;
 
   /* Profile banner gradient (left to right, middle stop at 55%) */
   --banner-start: #f0d5db;
   --banner-mid: #e9c0c9;
   --banner-end: #f7e8d6;
+
+  /* Homepage colors */
+  --pink-light: #fdf2f4;
+  --pink-medium: #fbe6ea;
 
   /* Input box */
   --input-box: #f8fafc;
@@ -30,6 +44,7 @@
 @theme {
   /* Fonts */
   --font-sans: var(--font-inclusive-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-noto-serif-sc), ui-serif, Georgia, serif;
 
   /* Font sizes: text-md is the body size used for <p> */
   --text-md: 1rem;
@@ -40,6 +55,7 @@
   --color-foreground: var(--foreground);
   --color-primary: var(--primary);
   --color-secondary: var(--secondary);
+  --color-muted-primary: var(--muted-primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-muted-foreground: var(--muted-foreground);
   --color-banner-start: var(--banner-start);
@@ -51,6 +67,15 @@
   --color-input-focus-frame: var(--input-focus-frame);
   --color-error-msg: var(--error-msg);
   --color-text-primary: var(--text-primary);
+  --color-green: var(--green);
+  --color-muted-green: var(--muted-green);
+  --color-red: var(--red);
+  --color-muted-red: var(--muted-red);
+  --color-yellow: var(--yellow);
+  --color-muted-yellow: var(--muted-yellow);
+  --color-dashboard-frame: var(--dashboard-frame);
+  --color-pink-light: var(--pink-light);
+  --color-pink-medium: var(--pink-medium);
 }
 
 @layer base {

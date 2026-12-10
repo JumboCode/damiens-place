@@ -337,7 +337,11 @@ export default function ApplicationFormShell() {
   }
 
   if (resuming) {
-    return <p>Loading your saved application...</p>;
+    return (
+      <div className="flex min-h-screen items-center justify-center">
+        <p className="text-xl">Loading...</p>
+      </div>
+    );
   }
   if (resumeError) {
     return (

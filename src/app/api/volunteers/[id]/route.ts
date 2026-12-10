@@ -6,29 +6,12 @@
  * Date created: 7 November 2026
  */
 import { NextResponse } from "next/server";
-import { Prisma } from "@/generated/prisma/client";
 import { validateVolunteerFields } from "@/lib/applicant-validation";
 import { prisma } from "@/lib/prisma";
 import { requireVolunteer } from "@/lib/volunteer-auth";
+import { VOLUNTEER_PROFILE_SELECT } from "@/lib/volunteer-profile";
 
 type RouteContext = { params: Promise<{ id: string }> };
-
-// The fields of a volunteer's profile. GET and PATCH both use it, so they always send back the same shape.
-const VOLUNTEER_PROFILE_SELECT = {
-  id: true,
-  status: true,
-  firstName: true,
-  lastName: true,
-  email: true,
-  cellPhone: true,
-  homePhone: true,
-  photoUrl: true,
-  photoConsent: true,
-  emergencyContactName: true,
-  emergencyContactPhone: true,
-  emergencyContactRelationship: true,
-  positions: { select: { id: true, name: true } },
-} satisfies Prisma.VolunteerSelect;
 
 /**
  * GETs volunteer if the session is a volunteer and the volunteer to GET is unique
@@ -63,8 +46,18 @@ export async function GET(_request: Request, { params }: RouteContext) {
     return Response.json({ error: "Volunteer not found" }, { status: 404 });
   }
 
+  const hourLogTotals = await prisma.hourLog.aggregate({
+    where: { volunteerId: id },
+    _sum: { minutes: true },
+  });
+
   return Response.json(
-    { volunteer },
+    {
+      volunteer: {
+        ...volunteer,
+        totalMinutes: hourLogTotals._sum.minutes ?? 0,
+      },
+    },
     { status: 200, headers: { "Cache-Control": "no-store" } },
   );
 }
