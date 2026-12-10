@@ -6,12 +6,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CircleCheck, CircleMinus, Search } from "lucide-react";
+import { CircleCheck, CircleMinus, Search } from "lucide-react";
 
 import { fetchVolunteers, type VolunteerSummary } from "@/lib/admin-api";
 import { filterVolunteers } from "@/components/admin/volunteers-table";
 import CommonChip from "@/components/common/CommonChip";
+import Vector from "@/assets/icons/Vector.svg";
 
 /**
  * Loads volunteers and displays a searchable admin table.
@@ -60,7 +62,7 @@ export default function VolunteersTable() {
           border-input-regular-frame bg-input-box px-4 py-3
           hover:border-input-hover-frame
           focus-within:border-input-focus-frame
-          focus-within:ring-2 focus-within:ring-input-focus-frame"
+          focus-within:ring-1 focus-within:ring-input-focus-frame"
       >
         <Search
           aria-hidden="true"
@@ -109,7 +111,7 @@ export default function VolunteersTable() {
                     {heading}
                   </th>
                 ))}
-                <th scope="col" className="w-12 px-4 py-3">
+                <th scope="col" className="w-12 px-2 py-3">
                   <span className="sr-only">View volunteer</span>
                 </th>
               </tr>
@@ -132,8 +134,7 @@ export default function VolunteersTable() {
                 return (
                   <tr
                     key={volunteer.id}
-                    className="group relative border-t border-dashboard-frame
-                      hover:bg-gray-50 focus-within:bg-gray-50"
+                    className="group relative border-t border-dashboard-frame hover:bg-gray-100"
                   >
                     <td className="px-4 py-3">
                       <Link
@@ -195,10 +196,11 @@ export default function VolunteersTable() {
                       </span>
                     </td>
 
-                    <td className="pointer-events-none px-4 py-3">
-                      <ArrowRight
-                        aria-hidden="true"
-                        className="h-5 w-5 text-muted-foreground opacity-0
+                    <td className="pointer-events-none w-12 px-2 py-3">
+                      <Image
+                        src={Vector}
+                        alt=""
+                        className="h-4 w-4 opacity-0
                           transition-opacity group-hover:opacity-100
                           group-focus-within:opacity-100"
                       />
