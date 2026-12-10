@@ -23,18 +23,18 @@ export default function AuthPageLayout({
   children,
 }: AuthPageLayoutProps) {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-background px-4 py-12">
+    <main className="-mt-6 flex min-h-[calc(100dvh-3.5rem)] items-center justify-center bg-background px-4 py-4 md:-mt-10">
       <div className="w-full max-w-md flex flex-col items-center">
         <Image
           src={logo}
           alt="Damien's Place Logo"
-          className="mx-auto mb-6 h-auto w-40"
+          className="mx-auto mb-[min(1.5rem,2dvh)] h-auto w-[min(10rem,18dvh)]"
           priority
         />
         <h1 className="text-center text-3xl tracking-tight text-black">
           Welcome, <span className="text-secondary">{user}</span>!
         </h1>
-        <div className="mt-6 w-full">{children}</div>
+        <div className="mt-[min(1.5rem,2dvh)] w-full">{children}</div>
       </div>
     </main>
   );

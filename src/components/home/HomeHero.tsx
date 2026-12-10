@@ -6,8 +6,6 @@
  * Author: Abby, Jeremiah
  * Date Created: 12/4/26
  */
-
-// TODO: add imports
 import Link from "next/link";
 
 /**
@@ -21,26 +19,27 @@ import Link from "next/link";
  */
 export default function HomeHero() {
   return (
-    <section className="relative overflow-hidden">
+    <section className="relative -mt-6 flex min-h-[calc(100dvh-3.5rem)] flex-col overflow-hidden md:-mt-10">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-12 h-[300px] w-[300px] -translate-x-1/2 rounded-full bg-[#FCF1F3] lg:left-10 lg:top-24 lg:h-[650px] lg:w-[650px] lg:translate-x-0"
+        className="pointer-events-none absolute left-1/2 top-12 h-75 w-75 -translate-x-1/2 rounded-full bg-[#FCF1F3] lg:left-10 lg:top-24 lg:h-162.5 lg:w-162.5 lg:translate-x-0"
       />
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-[420px] h-[350px] w-[350px] -translate-x-1/2 rounded-full bg-[#F8E6E9] lg:left-auto lg:-right-20 lg:-top-20 lg:h-[600px] lg:w-[600px] lg:translate-x-0"
+        className="pointer-events-none absolute left-1/2 top-105 h-87.5 w-87.5 -translate-x-1/2 rounded-full bg-[#F8E6E9] lg:left-auto lg:-right-20 lg:-top-20 lg:h-150 lg:w-150 lg:translate-x-0"
       />
 
-      <div className="relative z-10 grid grid-cols-1 items-start gap-8 lg:grid-cols-2">
+      <div className="relative z-10 flex flex-1 flex-col gap-3 lg:grid lg:grid-cols-2 lg:items-start lg:gap-8">
         <svg
           width="683"
           height="902"
           viewBox="0 0 683 902"
+          preserveAspectRatio="xMidYMin meet"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           xmlnsXlink="http://www.w3.org/1999/xlink"
-          className="mx-auto h-auto w-full max-w-[280px] -translate-x-6 lg:mx-0 lg:max-w-[900px] lg:max-h-[100vh] lg:justify-self-start lg:-translate-x-12"
+          className="min-h-32 w-full grow basis-0 lg:min-h-0 lg:h-[calc(100dvh-3.5rem)] lg:w-auto lg:max-w-full lg:justify-self-start"
           aria-hidden="true"
         >
           <path
@@ -271,8 +270,8 @@ export default function HomeHero() {
           </defs>
         </svg>
 
-        <div className="flex flex-col items-center px-6 pb-10 text-center lg:items-end lg:px-0 lg:pb-0 lg:pr-12 lg:pt-24 lg:text-right">
-          <h1 className="font-['Noto_Serif_SC'] text-[40px] font-bold not-italic leading-[1.3] text-[#1C1E1F] md:text-[64px] lg:text-[96px]">
+        <div className="flex flex-col items-center px-6 pb-4 text-center lg:items-end lg:px-0 lg:pb-0 lg:pr-10 lg:pt-[min(7rem,10dvh)] lg:text-right">
+          <h1 className="font-serif text-[clamp(1.75rem,min(10vw,6dvh),4rem)] font-bold not-italic leading-[1.3] text-text-primary lg:text-[clamp(2.5rem,min(6vw,11dvh),6rem)]">
             Hunger ends,
             <br />
             when hands
@@ -280,31 +279,31 @@ export default function HomeHero() {
             are lent
           </h1>
 
-          <p className="mt-6 font-['Inclusive_Sans'] text-[18px] font-normal not-italic leading-[1.3] text-[#1C1E1F] lg:mt-8 lg:text-[24px]">
+          <p className="mt-3 font-sans text-base font-normal not-italic leading-[1.3] text-text-primary lg:mt-[min(2rem,3dvh)] lg:text-2xl">
             Join Damien&rsquo;s Food Pantry, help end hunger in
-            <br className="hidden lg:block" /> the South Coast region of
+            <br className="hidden xl:block" /> the South Coast region of
             Massachusetts
           </p>
 
-          <div className="mt-8 flex flex-col items-center gap-6 lg:mt-16 lg:items-end">
+          <div className="mt-4 flex flex-col items-center gap-3 lg:mt-[min(4rem,5dvh)] lg:items-end lg:gap-6">
             <Link
               href="/apply"
-              className="rounded-full bg-[#1C1E1F] px-8 py-3 text-lg font-medium text-white lg:text-xl"
+              className="rounded-full bg-text-primary px-6 py-2 text-base font-medium text-white lg:px-8 lg:py-3 lg:text-xl"
             >
               Apply to be Volunteer
             </Link>
 
-            <div className="flex flex-col gap-4 sm:flex-row lg:gap-6">
+            <div className="flex gap-3 lg:gap-6">
               <Link
                 href="/admin/sign-in"
-                className="rounded-full border border-black px-8 py-3 text-lg font-medium text-black lg:text-xl"
+                className="rounded-full border border-black px-4 py-2 text-sm font-medium whitespace-nowrap text-black lg:px-8 lg:py-3 lg:text-xl"
               >
                 Admin Sign-in
               </Link>
 
               <Link
                 href="/sign-in"
-                className="rounded-full border border-black px-8 py-3 text-lg font-medium text-black lg:text-xl"
+                className="rounded-full border border-black px-4 py-2 text-sm font-medium whitespace-nowrap text-black lg:px-8 lg:py-3 lg:text-xl"
               >
                 Volunteer Sign-in
               </Link>

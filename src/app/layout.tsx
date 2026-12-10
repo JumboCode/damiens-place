@@ -22,7 +22,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={inclusiveSans.variable}>
+    <html lang="en" className={`${inclusiveSans.variable} ${notoSerifSC.variable}`}>
       <body>
         <NavBar />
         {children}
