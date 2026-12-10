@@ -16,6 +16,7 @@ type PersonalInfoStepProps = {
   values: PersonalInfoValues;
   errors: PersonalInfoErrors;
   onChange: (field: keyof PersonalInfoValues, value: string) => void;
+  proofUrl: string;
   // Called with the uploaded proof of residence file's URL
   onProofUploaded: (url: string) => void;
 };
@@ -24,6 +25,7 @@ export default function PersonalInfoStep({
   values,
   errors,
   onChange,
+  proofUrl,
   onProofUploaded,
 }: PersonalInfoStepProps) {
   return (
@@ -49,7 +51,7 @@ export default function PersonalInfoStep({
             value={values.lastName}
             error={errors.lastName}
             onChange={(value) => onChange("lastName", value)}
-            autoComplete="given-name"
+            autoComplete="family-name"
           />
           <FormField
             label="Age"
@@ -96,7 +98,7 @@ export default function PersonalInfoStep({
         </div>
       </section>
 
-      <ProofOfResidenceUpload onUploaded={onProofUploaded} />
+      <ProofOfResidenceUpload url={proofUrl} onUploaded={onProofUploaded} />
 
       <section className="flex flex-col gap-4">
         <h3>Home Address</h3>

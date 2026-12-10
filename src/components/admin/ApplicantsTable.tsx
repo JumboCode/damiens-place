@@ -94,7 +94,7 @@ export default function ApplicantsTable() {
   );
 
   return (
-    <section className="p-6 mb-4">
+    <section className="mb-4 py-6 sm:px-6">
       {/* Note for dearest Natalie, can take out flex wrap if you want the 
       title and month selector to be on same line FOR PHONES, flex wrap stacks them */}
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">

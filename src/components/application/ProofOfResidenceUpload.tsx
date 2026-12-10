@@ -12,8 +12,11 @@
 import { upload } from "@vercel/blob/client";
 import { CloudUpload } from "lucide-react";
 import { useState } from "react";
+import { fileNameFromUrl } from "@/components/common/CommonFileViewer";
 
 type ProofOfResidenceUploadProps = {
+  // The already uploaded file's URL, or "" if there is none
+  url: string;
   // Called with the uploaded file's URL once the upload succeeds
   onUploaded: (url: string) => void;
 };
@@ -22,9 +25,10 @@ const MAX_SIZE_BYTES = 10 * 1024 * 1024;
 const ALLOWED_TYPES = ["application/pdf", "image/jpeg", "image/png"];
 
 export default function ProofOfResidenceUpload({
+  url,
   onUploaded,
 }: ProofOfResidenceUploadProps) {
-  const [fileName, setFileName] = useState("");
+  const fileName = url ? fileNameFromUrl(url) : "";
   const [fileUploadError, setFileUploadError] = useState("");
   const [isUploading, setIsUploading] = useState(false);
 
@@ -58,7 +62,6 @@ export default function ProofOfResidenceUpload({
           handleUploadUrl: "/api/uploads/proof-of-residence",
         },
       );
-      setFileName(file.name);
       onUploaded(blob.url);
     } catch {
       setFileUploadError("Upload failed. Please try again.");
@@ -85,8 +88,8 @@ export default function ProofOfResidenceUpload({
         htmlFor="proofOfResidence"
         className="flex h-32 cursor-pointer items-center justify-center gap-2 rounded-2xl border border-dashed border-input-regular-frame bg-input-box text-muted-foreground hover:border-input-hover-frame focus-within:border-input-focus-frame focus-within:ring-2 focus-within:ring-input-focus-frame"
       >
-        <CloudUpload className="size-4" aria-hidden="true" />
-        <span aria-live="polite">
+        <CloudUpload className="size-4 shrink-0" aria-hidden="true" />
+        <span aria-live="polite" className="min-w-0 wrap-anywhere">
           {isUploading ? "Uploading..." : fileName || "Upload document"}
         </span>
         {/* sr-only hides the input but keeps it reachable with the Tab key */}

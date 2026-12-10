@@ -123,13 +123,13 @@ export default function AdminVolunteerView({
     <>
       <Link
         href="/admin/volunteers"
-        className="group flex items-center gap-3 px-8 py-4 text-black transition-colors duration-200 hover:text-gray-600"
+        className="group flex items-center gap-3 px-4 py-4 sm:px-8 text-black transition-colors duration-200 hover:text-gray-600"
       >
         <ArrowLeft size={24} />
         <h3>Current Volunteers</h3>
       </Link>
 
-      <div className="mx-auto w-full max-w-8xl px-6 pt-6 mb-10 sm:px-8">
+      <div className="mx-auto w-full max-w-8xl px-4 pt-6 mb-10 sm:px-8">
         <VolunteerProfileCard volunteer={volunteer} showRoles />
 
         <section className="mt-10">
@@ -143,7 +143,7 @@ export default function AdminVolunteerView({
             ariaLabel="Volunteer sections"
           />
 
-          <div className="px-6 pt-6">
+          <div className="pt-6 sm:px-6">
             <HoursHistory
               volunteerId={volunteerId}
               fetchHistory={fetchHistory}

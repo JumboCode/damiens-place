@@ -54,7 +54,7 @@ export default function VolunteersTable() {
   const visible = filterVolunteers(volunteers ?? [], query);
 
   return (
-    <section className="mb-4 p-6">
+    <section className="mb-4 py-6 sm:px-6">
       <h1 className="mb-6">Current Volunteers</h1>
 
       <div

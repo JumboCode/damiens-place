@@ -103,6 +103,17 @@ export default function ApplicationFormShell() {
   // Changing this runs the check again (the "Try again" button)
   const [resumeAttempt, setResumeAttempt] = useState(0);
 
+  // Load position names here too: a resumed draft can open straight on Review,
+  // without Step 2 ever being shown
+  useEffect(() => {
+    fetch("/api/positions")
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data) => {
+        if (data) setPositions(data.positions);
+      })
+      .catch(() => {});
+  }, []);
+
   useEffect(() => {
     let cancelled = false;
     async function resume() {
@@ -395,6 +406,7 @@ export default function ApplicationFormShell() {
               <PersonalInfoStep
                 values={state.personalInfo}
                 errors={personalInfoErrors}
+                proofUrl={state.proofOfResidenceUrl}
                 onChange={(field, value) =>
                   setState((previous) => ({
                     ...previous,

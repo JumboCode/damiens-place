@@ -31,7 +31,7 @@ type CommonFileViewerProps = {
  * @param url - The url of the uploaded file.
  * @returns The decoded file name, or the whole url if it can't be parsed.
  */
-function fileNameFromUrl(url: string): string {
+export function fileNameFromUrl(url: string): string {
   try {
     const lastSegment = new URL(url).pathname.split("/").pop() ?? "";
     return decodeURIComponent(lastSegment) || url;

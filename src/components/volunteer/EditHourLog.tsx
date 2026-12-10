@@ -53,12 +53,7 @@ export default function EditHourLog({
   }
 
   if (error) {
-    return (
-      <p className="py-8 text-center text-gray-500">
-        {error}
-        {error}
-      </p>
-    );
+    return <p className="py-8 text-center text-gray-500">{error}</p>;
   }
 
   if (!found) {

@@ -35,7 +35,7 @@ function Row({
         {label}
         {required && <span className="text-error-msg"> *</span>}
       </dt>
-      <dd className="text-base">
+      <dd className="text-base wrap-anywhere">
         {value === null || value === "" ? "—" : value}
       </dd>
     </div>
@@ -123,13 +123,13 @@ export default function ApplicantDetailView({
     <>
       <Link
         href="/admin/applicants"
-        className="group flex items-center gap-3 px-8 py-4 text-black transition-colors duration-200 hover:text-gray-600"
+        className="group flex items-center gap-3 px-4 py-4 sm:px-8 text-black transition-colors duration-200 hover:text-gray-600"
       >
         <ArrowLeft size={24} />
         <h3>Applicant Detail</h3>
       </Link>
 
-      <section className="mx-auto flex w-full max-w-7xl flex-col gap-10 px-8 py-6">
+      <section className="mx-auto flex w-full max-w-7xl flex-col gap-10 px-4 py-6 sm:px-8">
         <section className="w-full">
           <h2 className="mb-5">Personal Information</h2>
           <div className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-3">

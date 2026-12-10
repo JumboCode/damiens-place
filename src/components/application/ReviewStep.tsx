@@ -49,7 +49,7 @@ function Row({
         {label}
         {required && <span className="text-error-msg"> *</span>}
       </dt>
-      <dd className="text-base">{value.trim() || "—"}</dd>
+      <dd className="text-base wrap-anywhere">{value.trim() || "—"}</dd>
     </div>
   );
 }

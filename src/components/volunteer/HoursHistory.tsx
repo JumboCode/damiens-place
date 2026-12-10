@@ -75,7 +75,7 @@ export default function HoursHistory({
   }, [volunteerId, month, fetchHistory]);
   return (
     <section>
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-[24px] font-bold text-black">
           Monthly Volunteer Hours
         </h1>

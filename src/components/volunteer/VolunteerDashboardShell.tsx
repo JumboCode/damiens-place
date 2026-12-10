@@ -81,7 +81,7 @@ export default function VolunteerDashboardShell({
   }
 
   return (
-    <div className="mx-auto w-full max-w-8xl px-6 pt-6 mb-10 sm:px-8">
+    <div className="mx-auto w-full max-w-8xl px-4 pt-6 mb-10 sm:px-8">
       <VolunteerProfileCard volunteer={volunteer} />
 
       <section className="mt-10">
@@ -89,7 +89,7 @@ export default function VolunteerDashboardShell({
           tabs={getVolunteerTabs(volunteerId)}
           ariaLabel="Volunteer sections"
         />
-        <div className="px-6 pt-6">{children}</div>
+        <div className="pt-6 sm:px-6">{children}</div>
       </section>
     </div>
   );

@@ -272,7 +272,7 @@ export default function HomeHero() {
 
         <div className="flex flex-col items-center px-6 pb-4 text-center lg:items-end lg:px-0 lg:pb-0 lg:pr-10 lg:pt-[min(7rem,10dvh)] lg:text-right">
           <h1 className="font-serif text-[clamp(1.75rem,min(10vw,6dvh),4rem)] font-bold not-italic leading-[1.3] text-text-primary lg:text-[clamp(2.5rem,min(6vw,11dvh),6rem)]">
-            Hunger ends,
+            Hunger ends
             <br />
             when hands
             <br />

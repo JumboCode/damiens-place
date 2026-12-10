@@ -134,7 +134,7 @@ export default function LogHoursForm({
   const hoursPath = `${profilePath}/hours`;
 
   return (
-    <div className="flex flex-col gap-6 px-12 py-4">
+    <div className="flex flex-col gap-6 px-4 py-4 sm:px-8 lg:px-12">
       <Link
         href={profilePath}
         // edit mode asks before leaving, so unsaved changes aren't lost by accident
@@ -150,7 +150,9 @@ export default function LogHoursForm({
       </Link>
 
       <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-8">
-        <h1 className="text-center text-3xl">Record Volunteer Hours Form</h1>
+        <h1 className="text-center text-2xl sm:text-3xl">
+          Record Volunteer Hours Form
+        </h1>
 
         <div className="grid grid-cols-1 gap-x-12 gap-y-6 md:grid-cols-3">
           <FormField
