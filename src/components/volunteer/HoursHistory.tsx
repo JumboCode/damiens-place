@@ -10,7 +10,11 @@
 
 import { useState, useEffect } from "react";
 import { pantryMonthKey, formatDuration } from "@/lib/time-conversion";
-import { fetchHourHistory, type HourLog } from "@/lib/volunteer-api";
+import {
+  fetchHourHistory,
+  type HourLog,
+  type HourHistoryResult,
+} from "@/lib/volunteer-api";
 import MonthSelector from "@/components/MonthSelector";
 import { SquarePen } from "lucide-react";
 import Link from "next/link";
@@ -21,20 +25,24 @@ import Link from "next/link";
  * Displays volunteer monthly hours and volunteer time
  * Fetches updated history when selected month changes
  *
- * Auth: volunteer
+ * Auth: volunteer or admin
  * Params:
  *   volunteerId - ID of the volunteer whose hours are displayed
+ *   fetchHistory - optional function for fetching hour history
+ *   showEdit - whether to display the edit icon, defaults to true
  *
- * Returns: JSX componnent displaying monthly hour history
+ * Returns: JSX component displaying monthly hour history
  * Errors:
  *   Display message if fetch fails
  */
 
 export default function HoursHistory({
   volunteerId,
+  fetchHistory,
   canEdit = false,
 }: {
   volunteerId: string;
+  fetchHistory?: (month: string) => Promise<HourHistoryResult>;
   canEdit?: boolean;
 }) {
   // "YYYY-MM", starting on the current month
@@ -50,7 +58,9 @@ export default function HoursHistory({
       setLoading(true);
       setError(null);
 
-      const result = await fetchHourHistory(volunteerId, month);
+      const result = fetchHistory
+        ? await fetchHistory(month)
+        : await fetchHourHistory(volunteerId, month);
 
       if (result.ok) {
         setHourLogs(result.hourLogs);
@@ -62,7 +72,7 @@ export default function HoursHistory({
       setLoading(false);
     }
     loadHistory();
-  }, [volunteerId, month]);
+  }, [volunteerId, month, fetchHistory]);
   return (
     <section>
       <div className="flex items-center justify-between">

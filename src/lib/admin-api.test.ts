@@ -3,13 +3,14 @@
  *
  * tests admin-api.ts
  *
- * Author: Abby, Alex, Carter, Jeremiah
+ * Author: Abby, Alex, Carter, Jeremiah, Elijah
  * Date Created: 11/06/26
  */
 import {
   decideApplicant,
   fetchApplicants,
   fetchApplicantDetail,
+  fetchAdminVolunteer,
   fetchVolunteers,
 } from "./admin-api";
 
@@ -192,6 +193,75 @@ describe("fetchApplicants", () => {
     expect(await fetchApplicants()).toEqual({
       ok: false,
       message: "Could not load applicants.",
+    });
+  });
+});
+
+describe("fetchAdminVolunteer", () => {
+  const volunteer = {
+    id: "v1",
+    firstName: "Test",
+    lastName: "Volunteer",
+  };
+
+  const hourLogs = [
+    {
+      id: "h1",
+      minutes: 120,
+    },
+  ];
+
+  it("returns the volunteer and hour history on a 200 response", async () => {
+    mockFetch(200, async () => ({
+      volunteer,
+      hourLogs,
+      totalMinutes: 120,
+      monthMinutes: null,
+    }));
+
+    expect(await fetchAdminVolunteer("v1")).toEqual({
+      ok: true,
+      volunteer,
+      hourLogs,
+      totalMinutes: 120,
+      monthMinutes: null,
+    });
+
+    expect(global.fetch).toHaveBeenCalledWith(
+      "/api/admin/volunteers/v1",
+      expect.objectContaining({ method: "GET" }),
+    );
+  });
+
+  it("returns notFound true for a 404 response", async () => {
+    mockFetch(404, async () => ({ error: "Volunteer not found" }));
+
+    expect(await fetchAdminVolunteer("v1")).toEqual({
+      ok: false,
+      message: "Volunteer not found",
+      notFound: true,
+    });
+  });
+
+  it("returns an error for a 500 response", async () => {
+    mockFetch(500, async () => ({}));
+
+    expect(await fetchAdminVolunteer("v1")).toEqual({
+      ok: false,
+      message: "Unable to load volunteer.",
+      notFound: false,
+    });
+  });
+
+  it("doesn't throw when fetch fails", async () => {
+    global.fetch = jest
+      .fn()
+      .mockRejectedValue(new Error("offline")) as unknown as typeof fetch;
+
+    expect(await fetchAdminVolunteer("v1")).toEqual({
+      ok: false,
+      message: "Unable to load volunteer.",
+      notFound: false,
     });
   });
 });

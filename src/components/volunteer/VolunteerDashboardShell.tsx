@@ -12,11 +12,8 @@ import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
 import CommonTabs from "@/components/common/CommonTabs";
 import { getVolunteerTabs } from "@/components/common/common-tabs";
-import ProfileCard from "@/components/profile/ProfileCard";
-import ProfileInfoCard from "@/components/profile/ProfileInfo";
+import VolunteerProfileCard from "@/components/profile/VolunteerProfileCard";
 import { fetchVolunteer, type Volunteer } from "@/lib/volunteer-api";
-import { Mail, Phone, UserRound, UsersRound, Clock3 } from "lucide-react";
-const ICON_CLASS = "size-5 shrink-0 text-gray-400";
 
 /**
  * VolunteerDashboardShell
@@ -83,59 +80,9 @@ export default function VolunteerDashboardShell({
     );
   }
 
-  const name =
-    [volunteer.firstName, volunteer.lastName].filter(Boolean).join(" ") ||
-    "Volunteer";
-
-  const displayValue = (value: string | null | undefined) =>
-    value?.trim() || "—";
-
   return (
     <div className="mx-auto w-full max-w-8xl px-6 pt-6 mb-10 sm:px-8">
-      <ProfileCard name={name} photoUrl={volunteer.photoUrl}>
-        <ProfileInfoCard
-          items={[
-            {
-              label: "Email",
-              icon: <Mail aria-hidden="true" className={ICON_CLASS} />,
-              value: displayValue(volunteer.email),
-            },
-            {
-              label: "Cell Phone",
-              icon: <Phone aria-hidden="true" className={ICON_CLASS} />,
-              value: displayValue(volunteer.cellPhone),
-            },
-            {
-              label: "Photo Consent",
-              icon: <UserRound aria-hidden="true" className={ICON_CLASS} />,
-              value: volunteer.photoConsent ? "Yes" : "No",
-            },
-            {
-              label: "Emergency Contact",
-              icon: <UserRound aria-hidden="true" className={ICON_CLASS} />,
-              value: displayValue(volunteer.emergencyContactName),
-            },
-            {
-              label: "Emergency Contact Number",
-              icon: <Phone aria-hidden="true" className={ICON_CLASS} />,
-              value: displayValue(volunteer.emergencyContactPhone),
-            },
-            {
-              label: "Relationship to Volunteer",
-              icon: <UsersRound aria-hidden="true" className={ICON_CLASS} />,
-              value: displayValue(volunteer.emergencyContactRelationship),
-            },
-            {
-              label: "Total Volunteer Hours",
-              icon: <Clock3 aria-hidden="true" className={ICON_CLASS} />,
-              value: `${(volunteer.totalMinutes / 60).toLocaleString(
-                undefined,
-                { maximumFractionDigits: 2 },
-              )}`,
-            },
-          ]}
-        />
-      </ProfileCard>
+      <VolunteerProfileCard volunteer={volunteer} />
 
       <section className="mt-10">
         <CommonTabs
