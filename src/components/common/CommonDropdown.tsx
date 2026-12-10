@@ -102,7 +102,7 @@ export default function CommonDropdown({
         aria-controls={panelId}
         aria-describedby={error ? errorId : undefined}
         onClick={() => setOpen(!open)}
-        className={`flex min-h-9 w-full items-center justify-between gap-2 rounded-md border bg-input-box px-3 text-left text-black enabled:cursor-pointer enabled:hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+        className={`flex min-h-9 w-full items-center justify-between gap-2 rounded-md border bg-input-box px-3 text-left text-black enabled:cursor-pointer enabled:hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-input-focus-frame ${
           error ? "border-error-msg" : "border-input-regular-frame"
         }`}
       >
@@ -138,10 +138,8 @@ export default function CommonDropdown({
                 {/* The checkbox is hidden but still real, so keyboards and screen readers work.
                     Tab to an option and press Space to select it. */}
                 <label
-                  className={`flex min-h-12 cursor-pointer items-center justify-between gap-2 px-4 py-3 focus-within:outline-2 focus-within:-outline-offset-2 focus-within:outline-primary ${
-                    isSelected
-                      ? "bg-gray-400 text-white"
-                      : "text-black hover:bg-gray-100"
+                  className={`flex min-h-12 cursor-pointer items-center justify-between gap-2 px-4 py-3 hover:outline-1 hover:outline-input-hover-frame focus-within:outline-1 focus-within:outline-input-focus-frame focus:border-2 focus:border-input-focus-frame ${
+                    isSelected ? "bg-gray-200" : "text-black hover:bg-gray-100"
                   }`}
                 >
                   <input

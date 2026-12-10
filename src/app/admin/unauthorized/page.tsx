@@ -17,7 +17,7 @@ import CommonButton from "@/components/common/CommonButton";
 /**
  * ReturnToLoginButton
  *
- * Signs the person out before going to the sign-in page. 
+ * Signs the person out before going to the sign-in page.
  */
 function ReturnToLoginButton() {
   const router = useRouter();
