@@ -80,9 +80,6 @@ export default function VolunteerDashboardShell({
     );
   }
 
-  const displayValue = (value: string | null | undefined) =>
-    value?.trim() || "—";
-
   return (
     <div className="mx-auto w-full max-w-8xl px-6 pt-6 mb-10 sm:px-8">
       <VolunteerProfileCard volunteer={volunteer} />
