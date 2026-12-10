@@ -20,7 +20,7 @@ export default function NavBar() {
   const pathname = usePathname();
   if (
     pathname.startsWith("/volunteer/") ||
-    ((pathname.startsWith("/admin/") && pathname !== "/admin/sign-in"))
+    (pathname.startsWith("/admin/") && pathname !== "/admin/sign-in")
   ) {
     return null;
   }
