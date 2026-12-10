@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inclusive_Sans, Noto_Serif_SC } from "next/font/google";
 import "./globals.css";
+import NavBar from "@/components/common/NavBar";
 
 const inclusiveSans = Inclusive_Sans({
   subsets: ["latin"],
@@ -21,11 +22,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="en"
-      className={`${inclusiveSans.variable} ${notoSerifSC.variable}`}
-    >
-      <body>{children}</body>
+    <html lang="en" className={`${inclusiveSans.variable} ${notoSerifSC.variable}`}>
+      <body>
+        <NavBar />
+        {children}
+      </body>
     </html>
   );
 }

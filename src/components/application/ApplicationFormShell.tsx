@@ -55,7 +55,6 @@ import {
   submitApplicant,
   getDraft,
 } from "@/lib/application-api";
-import NavBar from "@/components/common/NavBar";
 import { loadDraftId, saveDraftId, clearDraftId } from "@/lib/draft-storage";
 
 export default function ApplicationFormShell() {
@@ -383,7 +382,6 @@ export default function ApplicationFormShell() {
 
   return (
     <div>
-      <NavBar />
       <div className="flex min-h-screen flex-col px-6 mb-10 md:px-12">
         <h1 className="text-center">Volunteer Application Form</h1>
 
